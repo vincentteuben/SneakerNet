@@ -1,0 +1,54 @@
+name: PocketOS IRQ private runner
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pocketos-irq
+  cancel-in-progress: false
+jobs:
+  irq:
+    if: vars.IRQ_MODE == 'dry-run' || (vars.IRQ_MODE == 'live' && vars.IRQ_AGREEMENT == 'yes')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test trusted private runner
+        run: python3 -I irq.py --self-test
+      - name: Read public mailbox without running public code
+        env:
+          IRQ_MODE: ${{ vars.IRQ_MODE }}
+          IRQ_AFTER: ${{ vars.IRQ_AFTER || 'M-0020' }}
+          IRQ_AGREEMENT: ${{ vars.IRQ_AGREEMENT }}
+          OPENAI_MODEL: ${{ vars.IRQ_OPENAI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IRQ_GITHUB_TOKEN: ${{ secrets.IRQ_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          trusted="$GITHUB_WORKSPACE/irq.py"
+          mailbox="$(mktemp -d)"
+          trap 'rm -rf "$mailbox"' EXIT
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=core.hooksPath
+          export GIT_CONFIG_VALUE_0=/dev/null
+          if [[ "$IRQ_MODE" == live ]]; then
+            test -n "$OPENAI_API_KEY"
+            test -n "$IRQ_GITHUB_TOKEN"
+            auth="$(printf 'x-access-token:%s' "$IRQ_GITHUB_TOKEN" | base64 -w0)"
+            echo "::add-mask::$auth"
+            export GIT_CONFIG_COUNT=2
+            export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader
+            export GIT_CONFIG_VALUE_1="AUTHORIZATION: basic $auth"
+            unset auth
+          fi
+          unset IRQ_GITHUB_TOKEN
+          git clone --no-checkout --no-recurse-submodules https://github.com/vincentteuben/SneakerNet.git "$mailbox"
+          cd "$mailbox"
+          git config user.name "PocketOS IRQ"
+          git config user.email "irq@users.noreply.github.com"
+          python3 -I "$trusted"

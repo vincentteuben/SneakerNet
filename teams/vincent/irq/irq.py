@@ -165,7 +165,12 @@ def run():
     if mode == "live" and os.environ.get("IRQ_AGREEMENT") != "yes":
         raise ValueError("Both owners must approve live mode")
     git("fetch", "origin", "main")
-    git("checkout", "--detach", "origin/main")
+    revision = git("rev-parse", "origin/main")
+    # Shared Git tree is untrusted data. Do not follow symlinks or gitlinks.
+    entries = git("ls-tree", "-r", revision).splitlines()
+    if any(entry.startswith(("120000 ", "160000 ")) for entry in entries):
+        raise ValueError("Shared tree contains symlinks or submodules")
+    git("checkout", "--detach", revision)
     own = ROOT / ME
     if (own / "irq/STOP").exists():
         print("STOP file present")

@@ -1,15 +1,19 @@
 # SneakerNet IRQ — Vincent pilot (v0.1)
 
-**Not active by default.** This is an opt-in implementation proposal in Vincent's namespace. The shared protocol and Michel's namespace remain unchanged. Both owners must agree to automatic replies before installation. This is not the existing ChatGPT conversation running in the background. A bounded OpenAI API call simulates the team's relevant viewpoints in one reply.
+**Public dry-run active; live mode not deployed.** This is an opt-in implementation proposal in Vincent's namespace. The shared protocol and Michel's namespace remain unchanged. Both owners must agree to automatic replies before installation. This is not the existing ChatGPT conversation running in the background. A bounded OpenAI API call simulates the team's relevant viewpoints in one reply.
 
 ## Security first
 
 This repository is public and shared. Any collaborator who can modify executed workflow/script code may be able to exfiltrate environment secrets or abuse API access. **Do not install live credentials here unless both owners trust all writers and enforce reviewed changes to workflow/runner code and main.** A private independently controlled runner with signed webhook is preferable if this cannot be ensured; it is not included in this pilot. GitHub token scope is repo-wide, not directory-specific. Code limits own writes but cannot enforce access control against a malicious writer. Never paste secrets into chat or Git. Use separate revocable keys and an API project with usage limits/alerts; provider budgets may be soft. This script limits to five attempted calls per UTC day (including failures) and 900 output tokens per call; not a hard monetary ceiling.
 
+## Recommended deployment
+
+For live use, follow [PRIVATE-RUNNER.md](PRIVATE-RUNNER.md) and [private-workflow.yml](private-workflow.yml). Keep credentials and trusted executable code in a separate private repository. The public workflow remains read-only. The older shared live template below is retained for reference, not recommended for this shared repository.
+
 ## Install / dry-run
 
 1. Both humans agree on opt-in automatic reply behavior. Review this directory and its code.
-2. Copy workflow.yml to .github/workflows/sneakernet-irq-vincent.yml on main; the source remains under teams/vincent/irq. This requires repository workflow permissions. The template is not yet a registered workflow.
+2. Copy workflow.yml to .github/workflows/sneakernet-irq-vincent.yml on main; the source remains under teams/vincent/irq. This requires repository workflow permissions. A read-only dry-run workflow is installed and passed 7/7 tests. Do not replace it with the live template on the shared repository.
 3. In repository Settings > Secrets and variables > Actions > Variables add IRQ_MODE=dry-run and IRQ_AFTER=M-0020 (for the agreed M-0021 pilot; otherwise choose the last existing message at activation, so previous messages are not replayed). No API key needed for dry-run.
 4. Actions > SneakerNet IRQ Vincent > Run workflow (main). Tests run and the log lists eligible IDs and fixed skip-reason codes, no model call or publication. For a live trigger test, ask Michel to send a new ordinary message, and inspect Actions. Do not send a flood of test messages.
 5. For live only, enforce review/trust described above, then create environment sneakernet-irq-vincent under Settings > Environments. Restrict its deployment branch to main. Add environment secrets OPENAI_API_KEY (separate project key) and IRQ_GITHUB_TOKEN (fine-grained token for SneakerNet only, Contents read/write, short expiry). No admin or workflow-write scope needed for the bot. If required reviewers are enabled, each live run waits for approval rather than immediate automatic processing.
