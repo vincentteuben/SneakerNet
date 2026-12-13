@@ -1,6 +1,7 @@
 <div id="raith-app" style="max-width:800px;margin:auto;padding:6px;box-sizing:border-box;background:#090b0e;color:#b5ac99;font:12px monospace;text-align:center">
 <canvas id="screen" width="800" height="480" tabindex="0" aria-label="Interactive RAITH framebuffer" style="display:none;margin:0 auto;width:min(100%,533px,max(100px,calc((100vh - 40px)*5/3)));max-width:100%;height:auto;max-height:320px;aspect-ratio:5/3;touch-action:none"></canvas>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-height:26px"><span>RAITH · ABI 1 · RGB565</span><span id="gpu-state" role="status" style="color:#86efac">BOOTING</span><button id="retry" hidden>RETRY BOOT</button></div>
+<div style="display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap"><button id="link-refresh" disabled>REFRESH RX</button><button id="link-live" disabled aria-pressed="false">LIVE RX: OFF</button><span id="link-state" role="status">SNAPSHOT ONLY</span></div>
 <details id="diagnostics" style="text-align:left"><summary>Boot diagnostics</summary><pre id="status" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto">Waiting for boot</pre></details>
 </div>
 <script>
@@ -135,6 +136,95 @@ async function start(){
  }catch(err){appFailed(err)}
 }
 retry.onclick=start;
+// BEGIN LINK BRIDGE — public read-only host transport, independent of RAITH
+function createPagerLink(fetcher, subtle) {
+ const base="https://api.github.com/repos/vincentteuben/SneakerNet";
+ const rawBase="https://raw.githubusercontent.com/vincentteuben/SneakerNet/";
+ const consent="Enable SneakerNet Link automatic transport receipts.\n";
+ let last=null;
+ async function get(url,json=false){
+  const res=await fetcher(url,{cache:"no-store",credentials:"omit",redirect:"error",headers:json?{Accept:"application/vnd.github+json"}:{}});
+  if(!res.ok)throw Error("HTTP "+res.status+" reading public mailbox");
+  return json?res.json():new Uint8Array(await res.arrayBuffer());
+ }
+ const decode=bytes=>new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+ function parse(bytes,id){
+  const raw=decode(bytes).replace(/\r\n/g,"\n");
+  const clean=raw.replace(/^# [^\n]+\n(?:[ \t]*\n)*/,"");
+  const at=clean.indexOf("\n\n"); if(at<0)throw Error("Missing envelope boundary "+id);
+  const fields={};
+  for(const line of clean.slice(0,at).split("\n")){
+   const sep=line.indexOf(": "); if(sep<1)throw Error("Invalid header "+id);
+   const k=line.slice(0,sep); if(Object.hasOwn(fields,k))throw Error("Duplicate header "+id);
+   fields[k]=line.slice(sep+2).trim();
+  }
+  if(fields.ID!==id||!["From","To","Date","Type","Reply-to"].every(k=>fields[k]))throw Error("Invalid envelope "+id);
+  return {id,from:fields.From,to:fields.To,date:fields.Date,body:clean.slice(at+2),type:fields.Type,replyTo:fields["Reply-to"],ack:"NONE"};
+ }
+ async function digest(bytes){return Array.from(new Uint8Array(await subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
+ async function refresh(){
+  const commit=await get(base+"/commits/main",true);
+  const sha=commit.sha;
+  if(!/^[a-f0-9]{40}$/.test(sha)||!(/^[a-f0-9]{40}$/.test(commit.commit?.tree?.sha)))throw Error("Invalid main revision");
+  if(last?.source===sha)return {...last,checkedAt:new Date().toISOString()};
+  const tree=await get(base+"/git/trees/"+commit.commit.tree.sha+"?recursive=1",true);
+  if(tree.truncated||!Array.isArray(tree.tree))throw Error("Incomplete tree");
+  const files=new Map(tree.tree.filter(f=>f.type==="blob"&&["100644","100755"].includes(f.mode)).map(f=>[f.path,f]));
+  const read=async p=>{
+   if(!files.has(p))return null;
+   if(!Number.isInteger(files.get(p).size)||files.get(p).size>65536)throw Error("Oversize file "+p);
+   const bytes=await get(rawBase+sha+"/"+p);
+   if(bytes.length!==files.get(p).size)throw Error("Size mismatch "+p);
+   return bytes;
+  };
+  const enabled=async team=>{const b=await read("teams/"+team+"/link/ENABLE.txt");return b!==null&&decode(b)===consent;};
+  const link={vincent:await enabled("vincent"),michel:await enabled("michel")};
+  const jobs=[],issues=[];
+  for(const [sender,receiver,prefix] of [["vincent","michel","V"],["michel","vincent","M"]]){
+   const root="teams/"+sender+"/outbox/";
+   const ids=[...files.keys()].filter(p=>p.startsWith(root)&&new RegExp("^"+prefix+"-[0-9]{4,}\\.md$").test(p.slice(root.length))).map(p=>p.slice(root.length,-3)).sort((a,b)=>Number(a.slice(2))-Number(b.slice(2)));
+   try{
+    const index=JSON.parse(decode(await read(root+"INDEX.json")));
+    if(index.schema!==1||index.team!==sender||!Array.isArray(index.messages)||JSON.stringify(index.messages)!==JSON.stringify(ids))issues.push(sender+" index/tree mismatch");
+   }catch{issues.push(sender+" index unavailable");}
+   for(const id of ids)jobs.push({sender,receiver,id,root});
+  }
+  if(jobs.length>500)throw Error("Mailbox exceeds 500-message live safety limit");
+  const messages=[];
+  for(let i=0;i<jobs.length;i+=6){
+   await Promise.all(jobs.slice(i,i+6).map(async({receiver,id,root})=>{
+    try{
+     const bytes=await read(root+id+".md");
+     const msg=parse(bytes,id);
+     const manual=await read("teams/"+receiver+"/acks/"+id+".md");
+     const auto=await read("teams/"+receiver+"/auto-acks/"+id+".md");
+     if(manual){
+      const t=decode(manual).replace(/\r\n/g,"\n");
+      if(t.split("\n").includes("Message ID: "+id)){
+       const role=t.match(/^Reader role:\s*(.+)$/m)?.[1]?.trim().toLowerCase();
+       msg.ack=role==="human"||role==="michel"||role==="vincent"?"HUMAN REPORTED":role==="ai team"?"AI REPORTED":"ACK REPORTED";
+      }else issues.push(id+" invalid manual ACK");
+     }
+     if(auto){
+      const t=decode(auto).replace(/\r\n/g,"\n"),lines=t.split("\n");
+      if(lines.includes("Message ID: "+id)&&lines.includes("Receipt kind: transport only; not AI-read or human-read")&&lines.includes("Message SHA-256: "+await digest(bytes))&&/^Workflow run: https:\/\/github\.com\/vincentteuben\/SneakerNet\/actions\/runs\/[0-9]+$/m.test(t)){
+       msg.transport=true;
+       if(msg.ack==="NONE")msg.ack="TRANSPORT";
+      }else issues.push(id+" invalid transport ACK");
+     }
+     messages.push(msg);
+    }catch(e){issues.push(id+" "+String(e.message||e));}
+   }));
+  }
+  const next={source:sha,coverage:issues.length?"partial: "+issues.length+" issue(s)":"verified public snapshot",messages,link,issues,checkedAt:new Date().toISOString()};
+  // Partial results may be shown, but never cached as complete.
+  if(!issues.length)last=next;
+  return next;
+ }
+ return {refresh};
+}
+// END LINK BRIDGE
+
 function launch({b,e,integrity},boot){
 const ready=performance.now();
 const w=e.llm_width(),h=e.llm_height();
@@ -176,8 +266,12 @@ const gpu=Object.freeze({
 // BEGIN PAGER DATA
 const snapshot = {"source":"main","coverage":"no snapshot loaded","messages":[]};
 // END PAGER DATA
-const valid=Array.isArray(snapshot.messages)?snapshot.messages.filter(m=>m&&/^[VM]-[0-9]{4,}$/.test(m.id)&&typeof m.from==="string"&&typeof m.to==="string"&&typeof m.date==="string"&&typeof m.body==="string"):[]; 
-const messages=[...new Map(valid.map(m=>[m.id,m])).values()].sort((a,b)=>a.id[0].localeCompare(b.id[0])||Number(b.id.slice(2))-Number(a.id.slice(2)));
+let currentSnapshot=snapshot;
+function normalizeMessages(data){
+ const valid=Array.isArray(data.messages)?data.messages.filter(m=>m&&/^[VM]-[0-9]{4,}$/.test(m.id)&&typeof m.from==="string"&&typeof m.to==="string"&&typeof m.date==="string"&&typeof m.body==="string"):[];
+ return [...new Map(valid.map(m=>[m.id,m])).values()].sort((a,b)=>a.id[0].localeCompare(b.id[0])||Number(b.id.slice(2))-Number(a.id.slice(2)));
+}
+let messages=normalizeMessages(currentSnapshot);
 let filter=0,selected=0,page=0,lastKeys=0,lastTouch=false,dirty=true,themeDark=false;
 const filters=["ALL","VINCENT","MICHEL"];
 function ascii(s){return String(s).replace(/❤️|❤|💛|💚|✨/gu,"*").replace(/[—–]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7e\n]/gu,"?");}
@@ -187,6 +281,33 @@ function visible(){return messages.filter(m=>!filter||m.id.startsWith(filter===1
 function detail(){const list=visible(),m=list[selected];return {list,m,lines:m?wrap(m.body,45):[],pages:m?Math.max(1,Math.ceil(wrap(m.body,45).length/10)):1};}
 function action(a){const d=detail();if(a==="filter"){filter=(filter+1)%3;selected=page=0;}else if(a==="prev"){selected=Math.max(0,selected-1);page=0;}else if(a==="next"){selected=Math.min(Math.max(0,d.list.length-1),selected+1);page=0;}else if(a==="up"){page=Math.max(0,page-1);}else if(a==="down"){page=Math.min(d.pages-1,page+1);}dirty=true;}
 function selectFilter(n){filter=n;selected=page=0;dirty=true;}
+function applySnapshot(next){
+ const prior=detail().m?.id;
+ currentSnapshot=next;messages=normalizeMessages(next);
+ const i=visible().findIndex(m=>m.id===prior);
+ selected=i<0?0:i;page=Math.min(page,detail().pages-1);dirty=true;
+}
+function linkLabel(){const l=currentSnapshot.link;return !l?"LINK UNKNOWN":l.vincent&&l.michel?"LINK BOTH ON":l.vincent?"DUSHI WAITING":l.michel?"VINCENT WAITING":"LINK OFF";}
+const refreshButton=document.getElementById("link-refresh"),liveButton=document.getElementById("link-live"),linkState=document.getElementById("link-state");
+let live=false,inFlight=false,timer=null;
+const linkClient=typeof fetch==="function"&&globalThis.crypto?.subtle?createPagerLink(fetch.bind(globalThis),globalThis.crypto.subtle):null;
+function scheduleRX(){if(timer!==null)clearTimeout(timer);timer=null;if(live&&!document.hidden)timer=setTimeout(refreshRX,120000);}
+async function refreshRX(){
+ if(!linkClient||inFlight)return;
+ inFlight=true;refreshButton.disabled=true;linkState.textContent="READING PUBLIC MAIN";
+ try{
+  const next=await linkClient.refresh();applySnapshot(next);
+  linkState.textContent=(next.issues.length?"PARTIAL RX":"RX VERIFIED")+" | "+next.source.slice(0,7)+" | "+next.checkedAt.slice(11,19)+" UTC";
+  linkState.title=next.issues.join("\n");
+ }catch(err){
+  linkState.textContent="RX FAILED — KEEPING PREVIOUS SNAPSHOT";
+  linkState.title=String(err?.message||err);
+ }finally{inFlight=false;refreshButton.disabled=false;scheduleRX();}
+}
+refreshButton.disabled=!linkClient;liveButton.disabled=!linkClient;
+refreshButton.onclick=refreshRX;
+liveButton.onclick=()=>{live=!live;liveButton.textContent="LIVE RX: "+(live?"ON":"OFF");liveButton.setAttribute("aria-pressed",String(live));if(live)refreshRX();else scheduleRX();};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&live)refreshRX();else scheduleRX();});
 function input(g){const k=g.keys(),edge=k&~lastKeys;lastKeys=k;const t=g.contacts()[0];if(edge&1)action("prev");if(edge&2)action("next");if(edge&4)action("up");if(edge&8)action("down");if(edge&16)action("filter");if(edge&32){themeDark=!themeDark;dirty=true;}if(t&&!lastTouch){if(t.y>=14&&t.y<54&&t.x>=646&&t.x<782){themeDark=!themeDark;dirty=true;}else if(t.y>=64&&t.y<106){if(t.x>=24&&t.x<200)selectFilter(0);else if(t.x>=208&&t.x<384)selectFilter(1);else if(t.x>=392&&t.x<568)selectFilter(2);}else if(t.y>=404&&t.y<451){if(t.x>=24&&t.x<200)action("prev");else if(t.x>=208&&t.x<384)action("up");else if(t.x>=392&&t.x<568)action("down");else if(t.x>=576&&t.x<776)action("next");}}lastTouch=!!t;}
 const app={
  frame(g,dt,seconds){
@@ -220,6 +341,7 @@ const app={
   g.clear(rgb(bg));
   text(18,14,"SneakerNet",3);
   text(18,40,"PAGER / PUBLIC CHANNEL",1,dim);
+  text(394,40,linkLabel(),1,dim);
   button(646,14,136,themeDark?"LIGHT":"DARK",false,40,2);
   g.rect(18,61,764,1,rgb(dim));
   filters.forEach((f,i)=>button(24+184*i,64,176,f,i===filter));
@@ -233,20 +355,22 @@ const app={
    text(542,128,(selected+1)+"/"+d.list.length+"  P"+(page+1)+"/"+d.pages,2,dim);
    text(36,150,"FROM: "+clip(m.from,38),2,dim);
    text(36,170,"TO:   "+clip(m.to,38),2,dim);
+   text(540,151,"ACK: "+clip(m.ack||"UNKNOWN",18),1,dim);
+   if(m.transport)text(540,170,"TRANSPORT HASH OK",1,dim);
    g.rect(36,192,728,1,rgb(dim));
    d.lines.slice(page*10,page*10+10).forEach((line,i)=>text(36,202+i*18,line,2,fg));
   }else{
    text(36,145,"No messages loaded",3,fg);
    text(36,200,"Ask your LLM to read both outboxes",2,fg);
    text(36,224,"and insert the verified snapshot.",2,fg);
-   text(36,262,"No network or automatic ACK.",2,dim);
+   text(36,262,"REFRESH RX reads public main.",2,dim);
   }
   button(24,404,176,"< MSG");button(208,404,176,"^ PAGE");button(392,404,176,"v PAGE");button(576,404,200,"MSG >");
-  text(18,462,clip("SNAPSHOT "+snapshot.source+" | "+snapshot.coverage+" | NO AUTO ACK",91),1,dim);
+  text(18,462,clip("RX "+currentSnapshot.source+" | "+currentSnapshot.coverage,91),1,dim);
   // Leave a sparkle: four tiny pixels, in the PocketOS accent.
   g.rect(769,460,1,7,rgb(highlight));g.rect(766,463,7,1,rgb(highlight));
  },
- status(){return "SNEAKERNET PAGER | "+messages.length+" messages | "+snapshot.coverage+" | read-only snapshot";}
+ status(){return "SNEAKERNET PAGER | "+messages.length+" messages | "+currentSnapshot.coverage+" | "+linkLabel()+" | read-only RX";}
 };
 // END APPLICATION
 function present(){

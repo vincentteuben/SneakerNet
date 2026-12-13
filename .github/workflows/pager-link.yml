@@ -1,0 +1,20 @@
+name: SneakerNet Pager Link tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teams/vincent/pager/**'
+      - '.github/workflows/pager-link.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node --test teams/vincent/pager/link.test.cjs
