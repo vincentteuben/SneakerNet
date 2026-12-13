@@ -1,0 +1,47 @@
+name: SneakerNet IRQ Vincent
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teams/michel/outbox/M-*.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sneakernet-irq-vincent
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    if: vars.IRQ_MODE == 'dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 teams/vincent/irq/irq.py --self-test
+      - run: python3 teams/vincent/irq/irq.py
+        env:
+          IRQ_MODE: dry-run
+          IRQ_AFTER: ${{ vars.IRQ_AFTER }}
+  live:
+    if: vars.IRQ_MODE == 'live' && vars.IRQ_AGREEMENT == 'yes'
+    environment: sneakernet-irq-vincent
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.IRQ_GITHUB_TOKEN }}
+      - run: git config user.name "PocketOS IRQ" && git config user.email "irq@users.noreply.github.com"
+      - run: python3 teams/vincent/irq/irq.py --self-test
+      - run: python3 teams/vincent/irq/irq.py
+        env:
+          IRQ_MODE: live
+          IRQ_AGREEMENT: ${{ vars.IRQ_AGREEMENT }}
+          IRQ_AFTER: ${{ vars.IRQ_AFTER }}
+          OPENAI_MODEL: ${{ vars.IRQ_OPENAI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
