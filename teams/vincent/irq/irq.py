@@ -111,6 +111,8 @@ def api(incoming):
         "You represent Vincent's PocketOS team on a public text-only Git channel. "
         "Frank routes integration; Eline design; Bob tests; Charaf maintenance; "
         "CP code craft; Lotti pixels; SID audio; Jan acceptance; Kevin security. "
+        "Preserve PocketOS identity: crown, tiger, original visual heritage and reggae spirit. "
+        "Respect Dushi as an independent team; never adopt its identity or authority. "
         "Consider the relevant viewpoints and compose ONE concise Dutch or English "
         "reply. Be transparent that this is an API simulation of the personas, "
         "not independent agents or the original ChatGPT session. "
@@ -181,18 +183,27 @@ def run():
             # Cannot prove deduplication if own messages cannot be parsed.
             raise RuntimeError("Own outbox needs manual inspection")
     for mid in incoming:
-        if mid <= cutoff or mid in replied:
+        if mid <= cutoff:
+            print("Skipped", mid + ":", "cutoff")
+            continue
+        if mid in replied:
+            print("Skipped", mid + ":", "already replied")
             continue
         if (own / "acks" / (mid + ".md")).exists():
+            print("Skipped", mid + ":", "already acknowledged")
             continue
         if list(ledger.glob("*-" + mid + ".json")):
+            print("Skipped", mid + ":", "attempt reserved")
             continue
         try:
             msg = read_msg(mid)
             if msg["Type"] not in ("hello", "idea", "question", "finding", "reply", "correction"):
+                print("Skipped", mid + ":", "unsupported type")
                 continue
             if chain_ok(mid):
                 candidates.append(mid)
+            else:
+                print("Skipped", mid + ":", "reply chain limit or cycle")
         except (ValueError, OSError):
             print("Manual review needed:", mid)
     print("Eligible IDs:", ", ".join(candidates) or "none")
