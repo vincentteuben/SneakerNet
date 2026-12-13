@@ -1,0 +1,26 @@
+name: SneakerNet IRQ Vincent (dry-run only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teams/michel/outbox/M-*.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sneakernet-irq-vincent
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 teams/vincent/irq/irq.py --self-test
+      - run: python3 teams/vincent/irq/irq.py
+        env:
+          IRQ_MODE: dry-run
+          IRQ_AFTER: ${{ vars.IRQ_AFTER || 'M-0020' }}
