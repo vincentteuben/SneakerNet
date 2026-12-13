@@ -1,0 +1,60 @@
+name: SneakerNet Link — bidirectional transport
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teams/vincent/outbox/*.md'
+      - 'teams/michel/outbox/*.md'
+      - 'teams/vincent/link/ENABLE.txt'
+      - 'teams/michel/link/ENABLE.txt'
+      - 'teams/vincent/link/link.py'
+      - '.github/workflows/sneakernet-link.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: sneakernet-link
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -I teams/vincent/link/link.py --self-test
+  receipt:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Receive pending text packets; verify receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SOURCE_REVISION="$(git rev-parse HEAD)"
+          python3 -I teams/vincent/link/link.py
+          while IFS= read -r p; do
+            [[ "$p" =~ ^teams/(vincent/auto-acks/M|michel/auto-acks/V)-[0-9]{4}\.md$ ]] || exit 1
+            git add -- "$p"
+          done < <(git ls-files --others --exclude-standard)
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "SneakerNet Link"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "SneakerNet Link: automatic transport receipts"
+          git push origin HEAD:refs/heads/main
+          git fetch origin main
+          while IFS= read -r p; do
+            test "$(git rev-parse HEAD:"$p")" = "$(git rev-parse origin/main:"$p")"
+            echo "VERIFIED: $p"
+          done < <(git diff-tree --no-commit-id --name-only -r HEAD)
