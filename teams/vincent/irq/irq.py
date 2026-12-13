@@ -46,17 +46,21 @@ def index(team, prefix):
 def parse(raw, expected):
     if len(raw.encode("utf-8")) > MAX_BYTES:
         raise ValueError("Message too large for autonomous handling")
-    header, sep, body = raw.replace("\r\n", "\n").partition("\n\n")
+    normalized = raw.replace("\r\n", "\n")
+    # Original V-0001..V-0005 use a Markdown title and hard-break spaces.
+    if normalized.startswith("# "):
+        _, title_sep, normalized = normalized.partition("\n\n")
+        if not title_sep:
+            raise ValueError("Malformed title")
+    header, sep, body = normalized.partition("\n\n")
     lines = header.splitlines()
-    if lines and lines[0].startswith("# "):
-        lines = lines[1:]
     if not sep or len(lines) != 6:
         raise ValueError("Malformed envelope")
     d = {}
     for key, line in zip(FIELDS, lines):
         if not line.startswith(key + ": "):
             raise ValueError("Malformed field")
-        d[key] = line[len(key)+2:]
+        d[key] = line[len(key)+2:].strip()
     if d["ID"] != expected or not ID.fullmatch(expected):
         raise ValueError("ID mismatch")
     if d["Reply-to"] != "none" and not ID.fullmatch(d["Reply-to"]):
@@ -208,7 +212,9 @@ def run():
         json.dump({"id": mid, "date": day, "status": "reserved"}, f)
         f.write("\n")
     publish([claim], "IRQ reserve " + mid)
-    if (own / "irq/STOP").exists():
+    git("fetch", "origin", "main")
+    if "teams/vincent/irq/STOP" in git("ls-tree", "-r", "--name-only", "origin/main").splitlines():
+        print("STOP file present after reservation")
         return
     body = api(message)
     number = max((int(i[2:]) for i in existing), default=0) + 1
@@ -236,6 +242,9 @@ class Tests(unittest.TestCase):
                 "Type: question\nReply-to: " + reply + "\n\nHello")
     def test_parse(self):
         self.assertEqual(parse(self.fixture(), "M-0001")["body"], "Hello")
+    def test_legacy_title(self):
+        raw = "# First contact\n\n" + self.fixture().replace("\n", "  \n", 5)
+        self.assertEqual(parse(raw, "M-0001")["Reply-to"], "none")
     def test_mismatch(self):
         with self.assertRaises(ValueError):
             parse(self.fixture(), "M-0002")
