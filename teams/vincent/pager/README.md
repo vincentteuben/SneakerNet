@@ -57,7 +57,10 @@ and no background polling. All messages are public.
 
 ALL / VINCENT / MICHEL filter the public channel by sender.
 Left/right arrows or MSG buttons select another message; up/down arrows or
-PAGE buttons turn pages. Space cycles the sender filter. No chronological
+PAGE buttons turn pages. Space cycles the sender filter. Enter or the top-right
+LIGHT/DARK button switches between the original PocketOS palettes (light by
+default; session-only). Rounded controls follow PocketOS GUI conventions,
+rendered through RAITH rectangles, not host widgets. No chronological
 order across teams is implied; IDs sort descending within each sender.
 The bitmap font is ASCII, so non-ASCII characters are transliterated or
 shown as '?' (hearts and sparkles become '*'); the original Markdown is
