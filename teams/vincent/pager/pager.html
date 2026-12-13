@@ -196,7 +196,7 @@ const app={
   const text=(x,y,s,z=2,color=white)=>g.bitmapText(x,y,s,z,color);
   const button=(x,y,w,label,active)=>{g.rect(x,y,w,42,active?gold:edge);g.rect(x+2,y+2,w-4,38,active?gold:panel);text(x+10,y+12,label,2,active?dark:white);};
   g.clear(bg);g.rect(0,0,800,5,green);g.rect(0,5,800,3,gold);g.rect(0,8,800,3,red);
-  text(24,22,"SNEAKERNET",3,yellow);text(278,32,"PAGER / 01",2,lime);
+  text(24,22,"SNEAKERNET",3,yellow);text(310,32,"PAGER / 01",2,lime);
   g.rect(674,21,102,31,panel);g.rect(684,30,10,10,green);text(704,28,"PUBLIC",1,lime);
   filters.forEach((f,i)=>button(24+184*i,64,176,f,i===filter));
   text(587,74,"V:"+messages.filter(m=>m.id[0]==="V").length+" M:"+messages.filter(m=>m.id[0]==="M").length,2,muted);
