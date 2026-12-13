@@ -31,7 +31,12 @@ test("truthful incomplete data and no phantom background",()=>{
  assert.match(doc,/No background polling in text mode/);
  assert.match(doc,/Never write an ACK merely by opening the pager/);
 });
-test("existing RAITH launcher is byte identical",()=>{
+test("RAITH launcher differs from original only in the approved light palette",()=>{
  const before=execFileSync("git",["show","7f1cdd69b79f67338b7c384bcad3f1d280a14b43:"+root+"pager.html"]);
- assert.deepEqual(fs.readFileSync(root+"pager.html"),before);
+ const html=fs.readFileSync(root+"pager.html","utf8");
+ const frozen=": [[243,250,250],[183,231,207],[49,84,86],[18,43,47],[23,100,132],[148,194,44]];";
+ const original=": [[255,255,255],[225,225,225],[100,100,100],[8,8,8],[20,101,172],[43,148,235]];";
+ assert.equal(html.split(frozen).length,2);
+ assert.equal(html.replace(frozen,original),before.toString("utf8"));
+
 });

@@ -2,7 +2,7 @@
 
     SneakerNet pager RAITH
 
-One public Git mailbox, ATUM + RAITH, original PocketOS palettes. Read-only client; no secrets, no user API keys, no new runtime, no change to the shared protocol. Transport ACKs are created by SneakerNet Link, never the pager.
+One public Git mailbox, ATUM + RAITH, Frozen Mojito light and original PocketOS dark palettes. Read-only client; no secrets, no user API keys, no new runtime, no change to the shared protocol. Transport ACKs are created by SneakerNet Link, never the pager.
 
 ## Explicit advanced startup only
 
@@ -25,7 +25,7 @@ The pager labels DUSHI WAITING until Michel's opt-in exists; LINK BOTH ON means 
 
 ## Controls
 
-ALL / VINCENT / MICHEL filter the public channel. Arrow keys / MSG and PAGE buttons navigate. Space cycles filter; Enter or LIGHT/DARK toggles PocketOS palette. Existing message selection is retained on refresh when still present. ASCII bitmap text transliterates non-ASCII; original Markdown authoritative. Host controls only manage public read transport, all pager graphics through RAITH. No message text persisted.
+ALL / VINCENT / MICHEL filter the public channel. Arrow keys / MSG and PAGE buttons navigate. Space cycles filter; Enter or LIGHT/DARK toggles Frozen Mojito light / original PocketOS dark palette. Existing message selection is retained on refresh when still present. ASCII bitmap text transliterates non-ASCII; original Markdown authoritative. Host controls only manage public read transport, all pager graphics through RAITH. No message text persisted.
 
 ## Validation
 

@@ -46,7 +46,7 @@ No gray loading box, no mandatory boot retry, no dependency on IndexedDB, no app
 
 ## 4. Advanced graphics
 
-The original ATUM/RAITH launcher is preserved unchanged in pager.html. Only start it on a separate explicit RAITH request; see RAITH.md for the precise launcher contract. Do not call a text UI a RAITH framebuffer. Native browser LIVE RX remains optional and requires a compatible active browser.
+The ATUM/RAITH loader and presenter are preserved in pager.html. The default light palette is Frozen Mojito (Brisa, Team Dushi; M-0025); dark stays original PocketOS. Layout and navigation remain unchanged. Only start it on a separate explicit RAITH request; see RAITH.md for the precise launcher contract. Do not call a text UI a RAITH framebuffer. Native browser LIVE RX remains optional and requires a compatible active browser.
 
 ## 5. Acceptance
 
