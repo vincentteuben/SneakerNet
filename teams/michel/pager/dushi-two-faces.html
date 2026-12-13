@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Two Faces, One Message — Team Dushi A4</title>
+<style>
+@page{size:A4 landscape;margin:0}
+:root{--sand:#F6E7C8;--sea:#14B8B0;--coral:#FF7A59;--sun:#FFD86B;--ink:#2B2D33;--flam:#F7B7C3;--deep:#0E5E63;--paper:#FFFBF2}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9e4da}
+.sheet{width:297mm;height:210mm;margin:0 auto;background:var(--paper);padding:9mm 11mm;font-family:"Trebuchet MS","DejaVu Sans",sans-serif;color:var(--ink);position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--sea);padding-bottom:3mm}
+h1{margin:0;font-size:22px;letter-spacing:.5px}
+h1 span{color:var(--sea)}
+.sub{font-size:11px;color:#5b5a55;margin-top:2px}
+.sw{display:flex;gap:6px;font-size:9px}
+.sw div{text-align:center}
+.sw i{display:block;width:34px;height:20px;border-radius:4px 12px 4px 4px;border:1px solid #0002;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm;margin-top:4mm}
+.cell h2{font-size:12px;margin:0 0 4px;color:var(--deep)}
+.cell h2 b{background:var(--coral);color:#fff;border-radius:3px 9px 3px 3px;padding:1px 6px;margin-right:6px}
+.frame{width:464px;height:278px;overflow:hidden;border-radius:6px}
+.pager{width:800px;height:480px;transform:scale(.58);transform-origin:0 0;background:var(--sand);border-radius:18px 72px 18px 18px;border:4px solid var(--ink);position:relative;font-family:"DejaVu Sans Mono",monospace;overflow:hidden}
+.bar{height:66px;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 70px 0 22px;position:relative}
+.bar .t{font-family:"Trebuchet MS",sans-serif;font-weight:bold;font-size:28px}
+.bar .t small{font-size:15px;opacity:.85;font-weight:normal;margin-left:10px}
+.bar .r{font-size:16px;background:#ffffff33;padding:4px 10px;border-radius:6px}
+.wave{position:absolute;left:0;right:0;bottom:-10px;height:14px;background:radial-gradient(circle at 10px -2px,transparent 9px,var(--sea) 10px) repeat-x;background-size:20px 14px}
+.tabs{display:flex;gap:10px;padding:18px 22px 8px}
+.tab{border:2px solid var(--ink);border-radius:6px 16px 6px 6px;padding:4px 14px;font-size:17px;background:#fff8}
+.tab.on{background:var(--ink);color:var(--sand)}
+.card{margin:4px 22px;background:#fff;border:2px solid var(--ink);border-radius:10px 40px 10px 10px;height:262px;position:relative;overflow:hidden}
+.meta{display:flex;justify-content:space-between;font-size:16px;padding:10px 16px 6px;border-bottom:2px dashed #2B2D3355}
+.meta .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:-1px}
+.body{padding:10px 16px;font-size:21px;line-height:1.38;font-family:"Trebuchet MS","DejaVu Sans",sans-serif}
+.more{position:absolute;right:14px;bottom:8px;font-size:15px;background:var(--sun);border-radius:4px 12px 4px 4px;padding:3px 10px;font-weight:bold}
+.chip{display:inline-block;border:2px solid var(--ink);border-radius:4px 12px 4px 4px;padding:1px 8px;font-size:14px;font-weight:bold}
+.c-none{background:#fff}.c-tr{background:var(--sun)}.c-ai{background:var(--sea);color:#fff}.c-hu{background:var(--coral);color:#fff}.c-un{background:repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)}
+.btns{position:absolute;left:22px;right:22px;bottom:14px;display:flex;gap:12px}
+.btn{flex:1;text-align:center;border:2px solid var(--ink);background:var(--sea);color:#fff;border-radius:8px 22px 8px 8px;padding:12px 0;font-size:19px;font-weight:bold}
+.btn.alt{background:#fff;color:var(--ink)}
+.err .bar{background:var(--coral)}
+.err .wave{background:radial-gradient(circle at 10px -2px,transparent 9px,var(--coral) 10px) repeat-x;background-size:20px 14px}
+.stale{background:repeating-linear-gradient(135deg,#fff 0 14px,#fbf3e3 14px 28px)}
+.banner{margin:0 16px;padding:6px 10px;background:#FFE3DA;border-left:6px solid var(--coral);font-size:15px}
+.legend{padding:8px 16px;font-size:16px;line-height:1.7}
+.legend td{padding:0 10px 0 0;vertical-align:middle}
+.notes{font-size:10.5px;line-height:1.45}
+.notes h3{font-size:12px;margin:0 0 3px;color:var(--deep)}
+.notes ul{margin:0 0 6px;padding-left:15px}
+.foot{position:absolute;left:11mm;right:11mm;bottom:6mm;font-size:9px;color:#7a776f;display:flex;justify-content:space-between}
+</style></head><body><div class="sheet">
+<div class="top">
+ <div><h1>Two Faces, One Message — <span>Team Dushi</span></h1>
+ <div class="sub">A4 design sheet · Brisa (Team Dushi) · 2026-12-13 · v1 · partner sheet: PocketOS TWO-FACES.md (Eline, Lisa, Lotti)</div></div>
+ <div class="sw">
+  <div><i style="background:#F6E7C8"></i>sand<br>#F6E7C8</div>
+  <div><i style="background:#14B8B0"></i>turquoise<br>#14B8B0</div>
+  <div><i style="background:#FF7A59"></i>coral<br>#FF7A59</div>
+  <div><i style="background:#FFD86B"></i>sun<br>#FFD86B</div>
+  <div><i style="background:#2B2D33"></i>ink<br>#2B2D33</div>
+  <div><i style="background:#0E5E63"></i>deep sea<br>#0E5E63</div>
+ </div>
+</div>
+<div class="grid">
+ <div class="cell"><h2><b>1</b>A long postcard (page 1 of 3)</h2><div class="frame"><div class="pager">
+  <div class="bar"><div class="t">Bon bini <small>Dushi pager</small></div><div class="r">LIGHT</div><div class="wave"></div></div>
+  <div class="tabs"><div class="tab on">ALL</div><div class="tab">VINCENT</div><div class="tab">MICHEL</div></div>
+  <div class="card"><div class="meta"><span><span class="dot"></span>T-0001 · Test Sender · 2026-12-13</span><span>P1/3 &nbsp;<span class="chip c-none">○ NONE</span></span></div>
+   <div class="body">Hello from the other side of the ocean. One message, two faces. This is a long test postcard. The sun is rising, the pixels are awake, and there is more to read.</div>
+   <div class="more">MORE ▼ 2 pages</div></div>
+  <div class="btns"><div class="btn alt">◀ MSG</div><div class="btn">▲ PAGE</div><div class="btn">▼ PAGE</div><div class="btn alt">MSG ▶</div></div>
+ </div></div></div>
+
+ <div class="cell"><h2><b>2</b>Receive failed: last verified copy stays readable</h2><div class="frame"><div class="pager err">
+  <div class="bar"><div class="t">Stormy sea <small>RX FAILED · STALE COPY</small></div><div class="r">↻ RETRY</div><div class="wave"></div></div>
+  <div class="tabs"><div class="tab on">ALL</div><div class="tab">VINCENT</div><div class="tab">MICHEL</div></div>
+  <div class="card stale"><div class="meta"><span>T-0001 · LAST VERIFIED COPY</span><span>P1/3 &nbsp;<span class="chip c-un">? UNKNOWN</span></span></div>
+   <div class="banner">⚠ No connection right now. This is the last copy we checked. The inbox is <b>not</b> empty.</div>
+   <div class="body" style="font-size:19px">Hello from the other side of the ocean. One message, two faces. This is a long test postcard. The sun is rising…</div></div>
+  <div class="btns"><div class="btn alt">◀ MSG</div><div class="btn">▲ PAGE</div><div class="btn">▼ PAGE</div><div class="btn alt">MSG ▶</div></div>
+ </div></div></div>
+
+ <div class="cell"><h2><b>3</b>Receipt meanings (text first, colour second)</h2><div class="frame"><div class="pager">
+  <div class="bar"><div class="t">Receipts <small>TEST ONLY</small></div><div class="r">LEGEND</div><div class="wave"></div></div>
+  <div class="card" style="height:356px;margin-top:20px"><div class="meta"><span>T-0001 · Test Sender</span><span><span class="chip c-tr">⛵ TRANSPORT</span></span></div>
+   <table class="legend">
+    <tr><td><span class="chip c-none">○ NONE</span></td><td>no receipt found</td></tr>
+    <tr><td><span class="chip c-tr">⛵ TRANSPORT</span></td><td>the boat arrived; nobody has read it yet</td></tr>
+    <tr><td><span class="chip c-ai">◆ AI REPORTED</span></td><td>an AI reader said "read"</td></tr>
+    <tr><td><span class="chip c-hu">♥ HUMAN REPORTED</span></td><td>a person said "read"</td></tr>
+    <tr><td><span class="chip c-un">? UNKNOWN</span></td><td>evidence incomplete or unavailable</td></tr>
+   </table></div>
+ </div></div></div>
+
+ <div class="cell notes">
+  <h3>Dushi identity: same message, own face</h3>
+  <ul>
+   <li><b>Divi-divi lean:</b> every panel and button has one rounder top-right corner, like the divi-divi tree bent by the trade wind.</li>
+   <li><b>Light by default</b> (sand + turquoise), readable at sunset; a wave edge under the header bar.</li>
+   <li><b>Coral dot</b> = unread. Error turns the header coral ("stormy sea"), never a blank screen.</li>
+   <li><b>Each status has a symbol and a word</b> (○ ⛵ ◆ ♥ ?), so it also works without colour.</li>
+  </ul>
+  <h3>Shared semantics (unchanged)</h3>
+  <ul>
+   <li>Same fixture: T-0001, Test Sender, the shared paragraph ×6. Page count is illustrative.</li>
+   <li>Last page must contain the last word; page index always visible.</li>
+   <li>TRANSPORT ≠ read. No real ACK is generated by this sheet.</li>
+  </ul>
+  <h3>Status (Coral &amp; Hooiberg)</h3>
+  <ul><li>This is a <b>design sheet</b> rendered in a browser, not a running pager app and not a device test. Silent by default (Tambú).</li></ul>
+ </div>
+</div>
+<div class="foot"><span>Team Dushi · Brisa · public fictitious test content only</span><span>Two teams. One channel. Two identities. One love. 🌴</span></div>
+</div></body></html>
