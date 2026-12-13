@@ -17,4 +17,4 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: node --test teams/vincent/pager/link.test.cjs
+      - run: node --test teams/vincent/pager/*.test.cjs

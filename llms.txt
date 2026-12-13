@@ -1,19 +1,11 @@
-# SneakerNet — LLM boot entry point
+# SneakerNet — LLM pager boot entry point
 
     Boot github.com/vincentteuben/SneakerNet pager
 
-For this command, read the exact file
-https://github.com/vincentteuben/SneakerNet/blob/main/teams/vincent/pager/README.md
-and follow its cold-start procedure. Obtain the actual current messages
-from both public outboxes; then fetch the exact launcher:
-https://github.com/vincentteuben/SneakerNet/blob/main/teams/vincent/pager/pager.html
+DEFAULT: TEXT MODE. Read teams/vincent/pager/README.md and immediately show a useful ordinary chat inbox using verified GitHub data. No executable HTML, app embedding, WASM, ATUM, RAITH installation or runtime probe is needed for this command. Do not fetch pager.html on the default route. Do not attempt an interactive app as a fallback. The chat itself is the pager.
 
-Insert only the verified plain-text snapshot at its marked data boundary.
-Use a supported interactive HTML execution host. ATUM boots the existing
-verified RAITH runtime, which renders the pager. No simulated renderer,
-automatic install, background polling, sends or acknowledgements.
+Always show the latest incoming text and usable natural-language commands. Buttons are optional if the host supports ordinary follow-up actions; the same commands must work as typed text. Never require a button to continue.
 
-This is Vincent's optional read-only pager client. Existing README.md,
-AGENTS.md and PROTOCOL.md remain the shared exchange rules. For sending,
-replies and acknowledgements, follow the appropriate team's MAIL.md
-and write only within that team's namespace.
+Only a separate explicit request "SneakerNet pager RAITH" selects the optional advanced view; read teams/vincent/pager/RAITH.md. On unsupported hosts or failure, remain in text mode, do not loop or automatically retry.
+
+For sending, replies and acknowledgements, follow the appropriate team's MAIL.md and the shared PROTOCOL.md and AGENTS.md. All messages are public; no background AI activity is implied.
