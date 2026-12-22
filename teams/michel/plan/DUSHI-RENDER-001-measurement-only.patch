@@ -1,0 +1,178 @@
+diff --git a/src/core/context.cpp b/src/core/context.cpp
+index d630a85..5d20dbf 100644
+--- a/src/core/context.cpp
++++ b/src/core/context.cpp
+@@ -1,3 +1,4 @@
++extern int trial_aa;
+ #include "pocketos/internal.h"
+ #include "runtime/application_abi.h"
+ 
+@@ -66,7 +67,7 @@ int PocketOSAppContext::text_width_at_height(const char* v,PocketOSTextSize s,in
+ void PocketOSAppContext::ui_round_rect(int x,int y,int w,int h,int r,uint16_t c){os_->state_->graphics.ui_round_rect(x,y,w,h,r,c);}
+ void PocketOSAppContext::ui_fill_circle(int x,int y,int r,uint16_t c){os_->state_->graphics.ui_fill_circle(x,y,r,c);}
+ void PocketOSAppContext::ui_line(int x0,int y0,int x1,int y1,uint16_t c){os_->state_->graphics.ui_line(x0,y0,x1,y1,c);}
+-void PocketOSAppContext::clear(uint16_t c){os_->state_->graphics.clear(c);}void PocketOSAppContext::pixel(int x,int y,uint16_t c){os_->state_->graphics.pixel(x,y,c);}void PocketOSAppContext::line(int x0,int y0,int x1,int y1,uint16_t c){os_->state_->graphics.line(x0,y0,x1,y1,c);}void PocketOSAppContext::rect(int x,int y,int w,int h,uint16_t c){os_->state_->graphics.rect(x,y,w,h,c);}void PocketOSAppContext::fill_rect(int x,int y,int w,int h,int r,uint16_t c){os_->state_->graphics.round_rect(x,y,w,h,r,c,true);}void PocketOSAppContext::circle(int x,int y,int r,uint16_t c){os_->state_->graphics.circle(x,y,r,c);}void PocketOSAppContext::fill_circle(int x,int y,int r,uint16_t c){os_->state_->graphics.fill_circle(x,y,r,c);}void PocketOSAppContext::triangle(int x0,int y0,int x1,int y1,int x2,int y2,uint16_t c){os_->state_->graphics.triangle(x0,y0,x1,y1,x2,y2,c);}void PocketOSAppContext::fill_triangle(int x0,int y0,int x1,int y1,int x2,int y2,uint16_t c){os_->state_->graphics.fill_triangle(x0,y0,x1,y1,x2,y2,c);}void PocketOSAppContext::text(int x,int y,PocketOSTextSize s,uint16_t c,const char*v){os_->state_->graphics.text(x,y,s,c,v);}void PocketOSAppContext::center_text(const char*v,int y,PocketOSTextSize s,uint16_t c){auto&g=os_->state_->graphics;g.text((g.width()-g.text_width(v,s))/2,y,s,c,v);}void PocketOSAppContext::draw_icon_chip(const PocketOSImage&i,int cx,int cy,int r,uint16_t bg,uint16_t fg,int size){fill_circle(cx,cy,r,bg);if(size<1)size=1;draw_image_scaled(i,cx-size/2,cy-size/2,size,size,fg);}void PocketOSAppContext::draw_image(const PocketOSImage&i,int x,int y,int s,uint16_t c){os_->state_->graphics.image(i,x,y,s,c);}void PocketOSAppContext::draw_image_scaled(const PocketOSImage&i,int x,int y,int w,int h,uint16_t c){os_->state_->graphics.image_scaled(i,x,y,w,h,c);}void PocketOSAppContext::draw_sprite(const PocketOSImage&i,int x,int y,int w,int h,uint16_t key,bool fx,bool fy,int rot){os_->state_->graphics.image_colorkey(i,x,y,w,h,key,fx,fy,rot);}
++void PocketOSAppContext::clear(uint16_t c){os_->state_->graphics.clear(c);}void PocketOSAppContext::pixel(int x,int y,uint16_t c){os_->state_->graphics.pixel(x,y,c);}void PocketOSAppContext::line(int x0,int y0,int x1,int y1,uint16_t c){os_->state_->graphics.line(x0,y0,x1,y1,c);}void PocketOSAppContext::rect(int x,int y,int w,int h,uint16_t c){os_->state_->graphics.rect(x,y,w,h,c);}void PocketOSAppContext::fill_rect(int x,int y,int w,int h,int r,uint16_t c){if(trial_aa)os_->state_->graphics.ui_round_rect(x,y,w,h,r,c);else os_->state_->graphics.round_rect(x,y,w,h,r,c,true);}void PocketOSAppContext::circle(int x,int y,int r,uint16_t c){os_->state_->graphics.circle(x,y,r,c);}void PocketOSAppContext::fill_circle(int x,int y,int r,uint16_t c){if(trial_aa)os_->state_->graphics.ui_fill_circle(x,y,r,c);else os_->state_->graphics.fill_circle(x,y,r,c);}void PocketOSAppContext::triangle(int x0,int y0,int x1,int y1,int x2,int y2,uint16_t c){os_->state_->graphics.triangle(x0,y0,x1,y1,x2,y2,c);}void PocketOSAppContext::fill_triangle(int x0,int y0,int x1,int y1,int x2,int y2,uint16_t c){os_->state_->graphics.fill_triangle(x0,y0,x1,y1,x2,y2,c);}void PocketOSAppContext::text(int x,int y,PocketOSTextSize s,uint16_t c,const char*v){os_->state_->graphics.text(x,y,s,c,v);}void PocketOSAppContext::center_text(const char*v,int y,PocketOSTextSize s,uint16_t c){auto&g=os_->state_->graphics;g.text((g.width()-g.text_width(v,s))/2,y,s,c,v);}void PocketOSAppContext::draw_icon_chip(const PocketOSImage&i,int cx,int cy,int r,uint16_t bg,uint16_t fg,int size){fill_circle(cx,cy,r,bg);if(size<1)size=1;draw_image_scaled(i,cx-size/2,cy-size/2,size,size,fg);}void PocketOSAppContext::draw_image(const PocketOSImage&i,int x,int y,int s,uint16_t c){os_->state_->graphics.image(i,x,y,s,c);}void PocketOSAppContext::draw_image_scaled(const PocketOSImage&i,int x,int y,int w,int h,uint16_t c){os_->state_->graphics.image_scaled(i,x,y,w,h,c);}void PocketOSAppContext::draw_sprite(const PocketOSImage&i,int x,int y,int w,int h,uint16_t key,bool fx,bool fy,int rot){os_->state_->graphics.image_colorkey(i,x,y,w,h,key,fx,fy,rot);}
+ uint16_t PocketOSAppContext::theme_color(PocketOSThemeColor s)const{
+     const int slot=static_cast<int>(s);
+     if(slot==pocketos::ThemeAccentLow||slot==pocketos::ThemeAccentHigh){
+diff --git a/src/platform/rv32_budget/budget.cpp b/src/platform/rv32_budget/budget.cpp
+index 5bd2701..69f3279 100644
+--- a/src/platform/rv32_budget/budget.cpp
++++ b/src/platform/rv32_budget/budget.cpp
+@@ -1,3 +1,5 @@
++#include "silk/silk.h"
++extern int trial_mode, trial_aa;
+ // PocketOS frame budget on a bare RV32IMAFC machine.
+ //
+ // The production Core, SILK and app catalogue run with the Tab5 settings on
+@@ -285,11 +287,13 @@ struct Measure {
+         sum += cost;
+         if (cost < low) low = cost;
+         if (cost > high) high = cost;
+-        hash = frame_hash(hash);
++        hash = frame_hash(hash); const uint32_t one=frame_hash(1); if(frames>1&&one==last)++same; last=one;
+     }
++    unsigned same=0; uint32_t last=0;
+     void run(unsigned count) { for (unsigned i = 0; i < count; ++i) add(frame()); }
+     ~Measure() {
+         if (!frames) return;
++        printf("I\tsame %s\t%u/%u\n",name,same,frames-1);
+         printf("F\t%s\t%u\t%llu\t%llu\t%llu\t%llu\t%08lx\t%lu\t%lu\n", name, frames,
+                (unsigned long long)first, (unsigned long long)(sum / frames),
+                (unsigned long long)low, (unsigned long long)high, (unsigned long)hash,
+@@ -353,7 +357,7 @@ bool read_command_line() {
+     }
+     return true;
+ }
+-bool option(const char* word) { return !strcmp(word, "profile") || !strncmp(word, "frames=", 7); }
++bool option(const char* word) { return !strncmp(word,"trial=",6)||!strncmp(word,"aa=",3)||!strcmp(word,"kernels")||!strcmp(word,"dump")|| !strcmp(word, "profile") || !strncmp(word, "frames=", 7); }
+ // Without scenario names every scenario runs.
+ bool word_used[sizeof(words) / sizeof(words[0])];
+ bool wanted(const char* id) {
+@@ -367,13 +371,27 @@ bool wanted(const char* id) {
+ }
+ }
+ 
++uint64_t kernel(const char* name,void(*f)(pocketos::Graphics&)){
++    auto& g=pocketos::S(os)->graphics; f(g); const uint64_t a=retired(); f(g); const uint64_t n=retired()-a;
++    printf("I\tkernel %s\t%llu\n",name,(unsigned long long)n);return n;}
++void pulse(const char* id){
++    char n[40];
++    snprintf(n,sizeof n,"PULSE on %s open",id);{Measure m(n);pocketos::shell_toggle_pulse(*os);m.run(12);}
++    snprintf(n,sizeof n,"PULSE on %s",id);{Measure m(n);m.run(30);}
++    snprintf(n,sizeof n,"PULSE on %s page",id);{Measure m(n);swipe(m,W*4/5,H*9/10,W/5,H*9/10);m.run(4);}
++    snprintf(n,sizeof n,"PULSE on %s close",id);{Measure m(n);pocketos::shell_toggle_pulse(*os);m.run(12);}
++}
+ int main() {
+     asm volatile("csrw mtvec, %0" : : "r"(reinterpret_cast<uintptr_t>(&trap)));
+     if (!read_command_line()) { puts("FATAL\tthe command line is too long"); return 2; }
+-    unsigned steady = 30;
++    unsigned steady = 30; bool kernels=false,dump=false;
+     bool profile = false;
+     for (int i = 0; i < word_count; ++i) {
+         if (!strcmp(words[i], "profile")) profile = true;
++        else if (!strncmp(words[i],"trial=",6)) trial_mode=atoi(words[i]+6);
++        else if (!strncmp(words[i],"aa=",3)) trial_aa=atoi(words[i]+3);
++        else if (!strcmp(words[i],"kernels")) kernels=true;
++        else if (!strcmp(words[i],"dump")) dump=true;
+         else if (!strncmp(words[i], "frames=", 7)) steady = unsigned(atoi(words[i] + 7));
+     }
+     if (!steady || steady > 10000) { puts("FATAL\tframes must be 1..10000"); return 2; }
+@@ -436,6 +454,19 @@ int main() {
+             }
+         }
+     }
++    if(dump){
++        launch("LAUNCHER");for(int i=0;i<20;++i)frame();
++        const char* path[]={"POWER","LAUNCHER"};
++        for(const char* to:path){
++            launch(to);
++            for(int n=0;n<13;++n){frame();
++                if(n%2==0){printf("D\t%s\t%d\t",to,n);
++                for(int y=0;y<H;y+=2)for(int x=0;x<W;x+=2)printf("%04x",pixels[size_t(y)*W+x]);
++                printf("\n");}
++            }
++        }
++        puts("I\tdone\t1");return 0;
++    }
+     for (size_t i = 1; i < state->app_count; ++i) {
+         const char* id = state->apps[i].id;
+         if (!wanted(id)) continue;
+@@ -450,6 +481,7 @@ int main() {
+             settle(open);
+         }
+         { Measure run(id); run.run(steady); }
++        if(pocketos::str_eq(id,"TIME")||pocketos::str_eq(id,"HELLO"))pulse(id);
+         if (pocketos::str_eq(id, "FENIX")) {
+ #if POCKET_OS_FENIX_ISLAND
+             // FENIX opens on the island. A tap brings the crown cube.
+@@ -464,6 +496,17 @@ int main() {
+             printf("W\t%s left the foreground\n", id);
+         }
+     }
++    if(kernels){
++        kernel("round_rect 300x96 r12",[](pocketos::Graphics& g){g.round_rect(100,100,300,96,12,0x1234,true);});
++        kernel("ui_round_rect 300x96 r12",[](pocketos::Graphics& g){g.ui_round_rect(100,100,300,96,12,0x1234);});
++        kernel("ui_round_rect 288x92 r12",[](pocketos::Graphics& g){g.ui_round_rect(106,102,288,92,12,0x1234);});
++        kernel("fill_circle r36",[](pocketos::Graphics& g){g.fill_circle(300,300,36,0x1234);});
++        kernel("ui_fill_circle r36",[](pocketos::Graphics& g){g.ui_fill_circle(300,300,36,0x1234);});
++        kernel("gradient 300x96",[](pocketos::Graphics& g){for(int y=0;y<96;++y)g.fill_rect(100,100+y,300,1,pocketos::mix565(0x1234,0xffff,uint8_t(y)));});
++        kernel("alpha tint 300x96",[](pocketos::Graphics& g){auto* p=g.pixels();for(int y=0;y<96;++y)for(int x=0;x<300;++x){auto& d=p[size_t(100+y)*W+100+x];d=pocketos::mix565(d,0xffff,64);}});
++        kernel("text BUTTON normal",[](pocketos::Graphics& g){g.text(150,120,PocketOSTextSize::Normal,0xffff,"BUTTON");});
++        kernel("full clear",[](pocketos::Graphics& g){g.clear(0x1234);});
++    }
+     for (int i = 0; i < word_count; ++i) {
+         if (!option(words[i]) && !word_used[i]) { printf("FATAL\tno scenario is named %s\n", words[i]); return 2; }
+     }
+diff --git a/src/silk/silk.cpp b/src/silk/silk.cpp
+index b835f8b..a98fba5 100644
+--- a/src/silk/silk.cpp
++++ b/src/silk/silk.cpp
+@@ -16,7 +16,27 @@
+ #include <stdlib.h>
+ #endif
+ 
++int trial_mode=0, trial_aa=0;
+ namespace pocketos {
++uint16_t trial_old[720*1280];
++static void trial_effect(uint16_t* px,int w,int h,float p,uint16_t bg){
++    const float q=1.f-p, left=q*q*q; // ease-out
++    const int d=int(h*left), dx=int(w*left)&~1;
++    switch(trial_mode){
++    case 1: memcpy(px,trial_old,size_t(d)*w*2); break;
++    case 2:
++        for(int y=h-1;y>=d;--y)memcpy(px+size_t(y)*w,px+size_t(y-d)*w,size_t(w)*2);
++        memcpy(px,trial_old+size_t(h-d)*w,size_t(d)*w*2); break;
++    case 3:{ static uint16_t row[720];
++        for(int y=0;y<h;++y){uint16_t* r=px+size_t(y)*w;
++            memcpy(row,r,size_t(w-dx)*2);memcpy(r+dx,row,size_t(w-dx)*2);
++            memcpy(r,trial_old+size_t(y)*w+(w-dx),size_t(dx)*2);} break;}
++    case 4:{ const uint8_t a=uint8_t(left*255);
++        const size_t n=size_t(w)*h;
++        for(size_t i=0;i<n;++i)if(px[i]!=trial_old[i])px[i]=mix565(px[i],trial_old[i],a); break;}
++    case 5: for(int i=0;i<d*w;++i)px[i]=bg; break;
++    }
++}
+ namespace {
+ 
+ constexpr int MAX_VISIBLE_QUICK_ACTIONS = 4;
+@@ -380,6 +400,7 @@ void switch_app(PocketOS& os, SilkState& silk, int next) {
+     if (next < 0) next = static_cast<int>(state->app_count) - 1;
+     if (next >= static_cast<int>(state->app_count)) next = 0;
+     if (next == state->current_app) return;
++    if(trial_mode&&trial_mode!=5)memcpy(trial_old,state->graphics.pixels(),sizeof(trial_old));
+     state->silk.forget_text_edit(os);
+     PocketOSAppContext old_context(&os, state->apps[state->current_app].id);
+     if (state->apps[state->current_app].exit) {
+@@ -886,7 +907,9 @@ void Silk::render(PocketOS& os) {
+     const bool controls_visible = silk.quick_actions_open ||
+                                   silk.quick_actions_progress > 0.01f;
+     if (silk.app_transition < 0.999f && !controls_visible) {
+-        state->graphics.fade_to(os.theme_color(ThemeBackgroundLow),
++        if(trial_mode){trial_effect(state->graphics.pixels(),state->graphics.width(),state->graphics.height(),silk.app_transition,os.theme_color(ThemeBackgroundLow));
++            state->graphics.mark_damage(0,0,state->graphics.width(),state->graphics.height());}
++        else state->graphics.fade_to(os.theme_color(ThemeBackgroundLow),
+             static_cast<uint8_t>((1.0f - silk.app_transition) * 255.0f));
+     }
+     if (controls_visible) {
