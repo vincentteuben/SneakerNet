@@ -1,0 +1,761 @@
+Share of sampled instructions, and million instructions per frame.
+Sampling adds between one and two percent; use the count run for totals.
+
+== boot: 3.51 M per frame, 101584 samples
+   59.2%     2.08  pocketos::boot_logo::draw_filtered(pocketos::Graphics&, unsigned short const*, unsigned int, int, int, int, in
+   23.5%     0.83  memset
+                    85% called from pocketos::Graphics::clear(unsigned short)
+    2.6%     0.09  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from PocketOS::loop()
+    2.4%     0.08  _svfprintf_r
+    1.1%     0.04  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+    1.1%     0.04  __ssprint_r
+                    61% called from _svfprintf_r
+    0.8%     0.03  memmove
+                   100% called from __ssprint_r
+    0.8%     0.03  __udivdi3
+                    88% called from pocketos::boot_logo::draw_filtered(pocketos::Graphics&, unsigned short const*, unsigned in
+                    12% called from _svfprintf_r
+    0.8%     0.03  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    56% called from pocketos::render_boot(PocketOS&)
+                    29% called from pocketos::(anonymous namespace)::draw_logo_slice(pocketos::Graphics&, pocketos::boot_logo:
+    0.7%     0.02  pocketos_launcher_icons::Raster::render(char const*, int, bool*)
+    0.6%     0.02  pocketos::registry_hash(char const*)
+                    29% called from pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clon
+                    29% called from pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+    0.5%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+                    42% called from pocketos::publish_core_bridge(PocketOS&)
+  -- by source line
+   12.3%     0.43  src/pocketos/color.h:9
+    3.9%     0.14  src/core/boot_logo_filter.h:106
+    3.9%     0.14  src/core/boot_logo_filter.h:105
+    3.8%     0.13  src/core/boot_logo_filter.h:107
+    3.7%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    3.7%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    3.7%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    3.6%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    3.6%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    3.5%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    3.0%     0.10  src/pocketos/color.h:7
+    2.9%     0.10  src/pocketos/internal.h:47
+
+== HARDWARE open: 4.95 M per frame, 8474 samples
+   48.9%     2.42  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   19.6%     0.97  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   14.8%     0.73  memset
+                    96% called from pocketos::Graphics::clear(unsigned short)
+    6.0%     0.30  void pocketos_graphics::native::raster::cap_rows<pocketos::(anonymous namespace)::SmoothTarget>(pocketos::(ano
+                   100% called from pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+    2.9%     0.14  pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+                   100% called from pocketos::gui_button(PocketOS&, int, int, int, int, char const*, bool, bool)
+    1.7%     0.09  _svfprintf_r
+    0.8%     0.04  pocketos::Graphics::image_scaled(PocketOSImage const&, int, int, int, int, unsigned short)
+                   100% called from pocketos::Silk::render(PocketOS&)
+    0.6%     0.03  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    0.6%     0.03  memmove
+                   100% called from __ssprint_r
+    0.5%     0.02  __ssprint_r
+    0.4%     0.02  pocketos::registry_hash(char const*)
+    0.4%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+  -- by source line
+   10.6%     0.53  src/core/graphics.cpp:67
+   10.4%     0.51  src/pocketos/color.h:9
+    8.5%     0.42  src/core/graphics.cpp:65
+    5.2%     0.26  src/core/graphics.cpp:18
+    4.0%     0.20  src/core/graphics.cpp:1391
+    3.8%     0.19  src/core/graphics.cpp:66
+    2.7%     0.14  src/core/graphics.cpp:1384
+    2.7%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    2.6%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    2.5%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    2.5%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    2.4%     0.12  src/core/graphics.cpp:38
+
+== HARDWARE: 2.22 M per frame, 10299 samples
+   33.1%     0.73  memset
+                    95% called from pocketos::Graphics::clear(unsigned short)
+   28.7%     0.64  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   13.7%     0.30  void pocketos_graphics::native::raster::cap_rows<pocketos::(anonymous namespace)::SmoothTarget>(pocketos::(ano
+                   100% called from pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+    6.5%     0.14  pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+                   100% called from pocketos::gui_button(PocketOS&, int, int, int, int, char const*, bool, bool)
+    3.7%     0.08  _svfprintf_r
+    1.8%     0.04  pocketos::Graphics::image_scaled(PocketOSImage const&, int, int, int, int, unsigned short)
+                   100% called from pocketos::Silk::render(PocketOS&)
+    1.8%     0.04  __ssprint_r
+                    63% called from _svfprintf_r
+    1.4%     0.03  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    1.4%     0.03  memmove
+                   100% called from __ssprint_r
+    1.1%     0.02  pocketos::registry_hash(char const*)
+                    32% called from pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clon
+                    23% called from pocketos::FixedRegistry<96u>::set(char const*, PocketOSValue const&, unsigned long) [clone
+    0.8%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+    0.8%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+                    48% called from pocketos::publish_core_bridge(PocketOS&)
+  -- by source line
+    8.6%     0.19  src/core/graphics.cpp:1391
+    6.9%     0.15  src/core/graphics.cpp:1384
+    6.4%     0.14  src/core/graphics.cpp:18
+    6.0%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    5.7%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    5.7%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    5.3%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    5.3%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    5.1%     0.11  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    4.3%     0.09  src/core/graphics.cpp:1388
+    3.1%     0.07  src/core/graphics.cpp:38
+    2.6%     0.06  src/graphics/rasta/include/raster_kernel.h:39
+
+== TIME open: 9.20 M per frame, 15780 samples
+   37.8%     3.47  pocketos_time::outline_sample(pocketos_time::EdgeIndex const&, float, float, float, pocketos_time::Span*, int&
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+   17.8%     1.64  void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsigned int)#1}>(int, int
+   17.1%     1.58  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   12.3%     1.14  memset
+                    61% called from pocketos::Graphics::clear(unsigned short)
+                    30% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    4.7%     0.43  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    98% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    4.0%     0.37  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    2.0%     0.19  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    1.0%     0.09  _svfprintf_r
+    0.5%     0.05  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool)
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    0.5%     0.04  PocketOSAppContext::fill_rect(int, int, int, int, int, unsigned short)
+    0.4%     0.03  __ssprint_r
+    0.3%     0.03  memmove
+  -- by source line
+    6.1%     0.56  src/apps/time/display.h:171
+    5.5%     0.50  src/core/graphics.cpp:67
+    4.8%     0.44  src/core/graphics.cpp:65
+    4.4%     0.41  src/apps/time/display.h:177
+    3.8%     0.35  src/apps/time/display.h:244
+    3.4%     0.31  src/apps/time/display.h:175
+    2.5%     0.23  src/apps/time/display.h:178
+    2.4%     0.22  src/core/graphics.cpp:66
+    2.3%     0.21  src/apps/time/display.h:245
+    2.2%     0.20  src/apps/time/display.h:162
+    2.0%     0.18  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    2.0%     0.18  src/apps/time/display.h:85
+
+== TIME: 7.61 M per frame, 35496 samples
+   45.7%     3.48  pocketos_time::outline_sample(pocketos_time::EdgeIndex const&, float, float, float, pocketos_time::Span*, int&
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+   21.1%     1.61  void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsigned int)#1}>(int, int
+   15.0%     1.14  memset
+                    62% called from pocketos::Graphics::clear(unsigned short)
+                    30% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    5.9%     0.45  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    98% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    4.8%     0.37  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    2.3%     0.18  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    1.2%     0.09  _svfprintf_r
+    0.6%     0.05  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool)
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    0.6%     0.04  PocketOSAppContext::fill_rect(int, int, int, int, int, unsigned short)
+                   100% called from void pocketos_time::render<time_update(PocketOSAppContext&)::{lambda(int, int, int, unsign
+    0.5%     0.04  __ssprint_r
+    0.3%     0.03  memmove
+    0.2%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+  -- by source line
+    7.8%     0.59  src/apps/time/display.h:171
+    5.1%     0.39  src/apps/time/display.h:177
+    4.4%     0.33  src/apps/time/display.h:244
+    4.0%     0.30  src/apps/time/display.h:175
+    2.8%     0.21  src/apps/time/display.h:245
+    2.8%     0.21  src/apps/time/display.h:178
+    2.7%     0.20  src/apps/time/display.h:162
+    2.4%     0.18  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    2.4%     0.18  src/apps/time/display.h:186
+    2.3%     0.18  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    2.3%     0.18  src/apps/time/display.h:85
+    2.3%     0.17  src/newlib/newlib/libc/machine/riscv/memset.S:48
+
+== PERF open: 14.04 M per frame, 24111 samples
+   17.1%     2.40  _malloc_r
+                    48% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+   16.5%     2.31  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   12.2%     1.71  memset
+                    45% called from pocketos::Graphics::attach(unsigned short*, unsigned int, int, int)
+                    41% called from pocketos::Graphics::clear(unsigned short)
+   10.2%     1.43  PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    9.7%     1.37  _free_r
+                    42% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    6.0%     0.84  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+    3.3%     0.47  pocketos::registry_hash(char const*)
+                    84% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+                    11% called from pocketos::FixedRegistry<32u>::set(char const*, PocketOSValue const&, unsigned long) [clone
+    2.9%     0.40  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    99% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    2.8%     0.40  malloc
+                    77% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    2.7%     0.38  free
+                    74% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    1.9%     0.27  __getreent
+                    51% called from free
+                    48% called from malloc
+    1.6%     0.23  pocketos::Graphics::attach(unsigned short*, unsigned int, int, int)
+                    46% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+  -- by source line
+    5.3%     0.74  src/pocketos/color.h:9
+    3.6%     0.51  src/core/graphics.cpp:67
+    3.3%     0.47  src/core/registry.cpp:3
+    2.8%     0.40  src/core/graphics.cpp:65
+    2.7%     0.38  src/newlib/newlib/libc/stdlib/nano-mallocr.c:392
+    2.6%     0.37  src/newlib/newlib/libc/stdlib/nano-mallocr.c:239
+    2.6%     0.36  src/pocketos/internal.h:50
+    2.3%     0.32  src/core/graphics.cpp:18
+    1.9%     0.27  src/platform/rv32_budget/machine.cpp:37
+    1.6%     0.23  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    1.6%     0.23  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    1.6%     0.22  src/newlib/newlib/libc/machine/riscv/memset.S:49
+
+== PERF: 6.11 M per frame, 28592 samples
+   22.6%     1.38  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   17.8%     1.09  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    90% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+   12.4%     0.75  memset
+                    93% called from pocketos::Graphics::clear(unsigned short)
+    5.8%     0.35  pocketos::Graphics::line(int, int, int, int, unsigned short) [clone .part.0]
+                    53% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+                    47% called from pocketos::Graphics::triangle(int, int, int, int, int, int, unsigned short)
+    5.7%     0.35  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                    86% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    5.7%     0.35  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    5.4%     0.33  pocketos::Graphics::image_scaled(PocketOSImage const&, int, int, int, int, unsigned short)
+                   100% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    2.7%     0.16  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    61% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+                    19% called from pocketos::gui_list_end(PocketOS&, PocketOSListViewLayout const&, PocketOSListViewState con
+    2.3%     0.14  pocketos::Graphics::circle(int, int, int, unsigned short)
+                   100% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    2.2%     0.14  pocketos::Graphics::pixel(int, int, unsigned short)
+                   100% called from PocketOSPerformanceSuite::run_next(unsigned long (*)(void*), void*)
+    1.7%     0.11  pocketos::Graphics::text_width_at_height(char const*, PocketOSTextSize, int) const
+    1.5%     0.09  _svfprintf_r
+  -- by source line
+   11.3%     0.69  src/core/graphics.cpp:18
+    6.8%     0.42  src/core/graphics.cpp:1391
+    5.7%     0.35  src/core/graphics.cpp:38
+    4.4%     0.27  src/core/graphics.cpp:1384
+    3.1%     0.19  src/core/graphics.cpp:234
+    2.6%     0.16  src/core/graphics.cpp:1388
+    2.5%     0.15  src/core/graphics.cpp:448
+    2.3%     0.14  src/core/graphics.cpp:1582
+    2.2%     0.14  src/core/graphics.cpp:107
+    2.2%     0.13  src/core/graphics.cpp:108
+    2.1%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    2.1%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:49
+
+== LOG open: 6.15 M per frame, 10538 samples
+   52.6%     3.23  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   14.7%     0.90  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    97% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+   12.3%     0.76  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   11.9%     0.73  memset
+                    96% called from pocketos::Graphics::clear(unsigned short)
+    1.8%     0.11  _svfprintf_r
+                    10% called from snprintf
+    1.1%     0.07  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    51% called from pocketos::gui_list_end(PocketOS&, PocketOSListViewLayout const&, PocketOSListViewState con
+                    46% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    0.8%     0.05  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    0.7%     0.04  __ssprint_r
+                    64% called from _svfprintf_r
+    0.5%     0.03  memmove
+                   100% called from __ssprint_r
+    0.3%     0.02  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+    0.3%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+    0.3%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+  -- by source line
+   13.6%     0.84  src/core/graphics.cpp:18
+   12.2%     0.75  src/pocketos/color.h:9
+    7.9%     0.49  src/core/graphics.cpp:67
+    6.3%     0.38  src/core/graphics.cpp:65
+    6.1%     0.37  src/core/graphics.cpp:38
+    3.8%     0.24  src/core/graphics.cpp:1391
+    3.2%     0.20  src/core/graphics.cpp:66
+    2.7%     0.17  src/pocketos/color.h:7
+    2.4%     0.15  src/core/graphics.cpp:1384
+    2.2%     0.14  src/core/graphics.cpp:1678
+    2.0%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    2.0%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:53
+
+== LOG: 2.85 M per frame, 13327 samples
+   32.0%     0.91  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    97% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+   25.6%     0.73  memset
+                    95% called from pocketos::Graphics::clear(unsigned short)
+   24.2%     0.69  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+    3.8%     0.11  _svfprintf_r
+    2.4%     0.07  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    50% called from pocketos::gui_list_end(PocketOS&, PocketOSListViewLayout const&, PocketOSListViewState con
+                    47% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    1.9%     0.05  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    1.7%     0.05  __ssprint_r
+                    64% called from _svfprintf_r
+    1.1%     0.03  memmove
+                   100% called from __ssprint_r
+    0.9%     0.03  pocketos::registry_hash(char const*)
+                    32% called from pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+                    26% called from pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clon
+    0.8%     0.02  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                    78% called from pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char c
+                    19% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    0.7%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+                    40% called from pocketos::publish_core_bridge(PocketOS&)
+    0.6%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+  -- by source line
+   18.1%     0.52  src/core/graphics.cpp:18
+    9.2%     0.26  src/core/graphics.cpp:38
+    7.9%     0.23  src/core/graphics.cpp:1391
+    5.3%     0.15  src/core/graphics.cpp:1384
+    4.6%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    4.4%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    4.3%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    4.3%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    4.2%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    3.9%     0.11  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    3.4%     0.10  src/core/graphics.cpp:1388
+    1.8%     0.05  src/core/graphics.cpp:1386
+
+== APPMGR open: 8.27 M per frame, 14152 samples
+   53.5%     4.42  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   18.5%     1.53  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   11.7%     0.97  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    97% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    8.9%     0.73  memset
+                    95% called from pocketos::Graphics::clear(unsigned short)
+    1.4%     0.12  _svfprintf_r
+                    11% called from snprintf
+    0.9%     0.07  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    50% called from pocketos::gui_list_end(PocketOS&, PocketOSListViewLayout const&, PocketOSListViewState con
+                    48% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    0.7%     0.06  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    0.6%     0.05  __ssprint_r
+                    66% called from _svfprintf_r
+    0.5%     0.04  memmove
+                   100% called from __ssprint_r
+    0.5%     0.04  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                    85% called from pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char c
+                    12% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    0.3%     0.02  pocketos::registry_hash(char const*)
+    0.2%     0.02  strlen
+  -- by source line
+   17.7%     1.47  src/pocketos/color.h:9
+    9.8%     0.81  src/core/graphics.cpp:18
+    5.8%     0.48  src/core/graphics.cpp:67
+    5.6%     0.46  src/core/graphics.cpp:1391
+    4.9%     0.41  src/core/graphics.cpp:38
+    4.8%     0.40  src/core/graphics.cpp:65
+    3.9%     0.33  src/core/graphics.cpp:1384
+    3.9%     0.32  src/pocketos/color.h:7
+    3.5%     0.29  src/core/graphics.cpp:1678
+    2.3%     0.19  src/core/graphics.cpp:1388
+    2.1%     0.18  src/core/graphics.cpp:66
+    1.6%     0.14  src/newlib/newlib/libc/machine/riscv/memset.S:54
+
+== APPMGR: 3.76 M per frame, 17568 samples
+   38.9%     1.46  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   25.8%     0.97  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    97% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+   19.5%     0.73  memset
+                    96% called from pocketos::Graphics::clear(unsigned short)
+    3.0%     0.11  _svfprintf_r
+    1.8%     0.07  pocketos::Graphics::fill_rect(int, int, int, int, unsigned short)
+                    50% called from pocketos::gui_list_end(PocketOS&, PocketOSListViewLayout const&, PocketOSListViewState con
+                    47% called from pocketos::gui_list_item(PocketOS&, PocketOSListViewLayout const&, int, char const*, char c
+    1.5%     0.06  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    1.3%     0.05  __ssprint_r
+                    59% called from _svfprintf_r
+    1.1%     0.04  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                    88% called from pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char c
+    0.9%     0.03  memmove
+                   100% called from __ssprint_r
+    0.7%     0.03  pocketos::registry_hash(char const*)
+                    26% called from pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clon
+                    26% called from PocketOS::app_service_get(char const*, char const*, PocketOSValue&) const
+    0.6%     0.02  strlen
+                    77% called from _svfprintf_r
+                    21% called from PocketOSAppContext::service_string(char const*, char const*, char const*) const
+    0.5%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+                    35% called from pocketos::publish_core_bridge(PocketOS&)
+  -- by source line
+   14.5%     0.54  src/core/graphics.cpp:18
+   12.9%     0.48  src/core/graphics.cpp:1391
+    8.2%     0.31  src/core/graphics.cpp:1384
+    7.6%     0.28  src/core/graphics.cpp:38
+    5.1%     0.19  src/core/graphics.cpp:1388
+    3.5%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    3.4%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    3.3%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    3.2%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    3.1%     0.12  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    3.1%     0.11  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    2.9%     0.11  src/core/graphics.cpp:1386
+
+== APPSTORE open: 6.79 M per frame, 11637 samples
+   32.1%     2.18  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   27.8%     1.89  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   14.0%     0.95  pocketos::Graphics::image_scaled(PocketOSImage const&, int, int, int, int, unsigned short)
+                   100% called from (anonymous namespace)::appstore_catalog(PocketOSAppContext&, pocketos_store::Layout const&
+   12.1%     0.82  memset
+                    87% called from pocketos::Graphics::clear(unsigned short)
+    5.5%     0.37  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    50% called from (anonymous namespace)::appstore_catalog(PocketOSAppContext&, pocketos_store::Layout const&
+                    49% called from (anonymous namespace)::appstore_button(PocketOSAppContext&, pocketos_store::Layout const&,
+    2.4%     0.17  (anonymous namespace)::appstore_catalog(PocketOSAppContext&, pocketos_store::Layout const&, (anonymous namespa
+                    99% called from (anonymous namespace)::appstore_update(PocketOSAppContext&)
+    1.2%     0.08  _svfprintf_r
+    0.7%     0.05  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    0.6%     0.04  __ssprint_r
+                    58% called from _svfprintf_r
+    0.5%     0.03  memmove
+    0.4%     0.02  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+    0.3%     0.02  pocketos::registry_hash(char const*)
+  -- by source line
+    7.9%     0.53  src/core/graphics.cpp:67
+    6.3%     0.43  src/core/graphics.cpp:65
+    6.1%     0.41  src/pocketos/color.h:9
+    4.9%     0.33  src/core/graphics.cpp:18
+    3.9%     0.26  src/core/graphics.cpp:140
+    3.5%     0.24  src/core/graphics.cpp:114
+    2.9%     0.20  src/core/graphics.cpp:66
+    2.6%     0.18  src/core/graphics.cpp:139
+    2.4%     0.16  src/core/graphics.cpp:138
+    2.3%     0.16  src/core/graphics.cpp:1344
+    2.2%     0.15  src/core/graphics.cpp:1342
+    2.1%     0.14  src/core/graphics.cpp:38
+
+== APPSTORE: 2.99 M per frame, 13911 samples
+   32.1%     0.96  pocketos::Graphics::image_scaled(PocketOSImage const&, int, int, int, int, unsigned short)
+                   100% called from (anonymous namespace)::appstore_catalog(PocketOSAppContext&, pocketos_store::Layout const&
+   27.2%     0.81  memset
+                    86% called from pocketos::Graphics::clear(unsigned short)
+   14.9%     0.45  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   12.5%     0.37  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                    50% called from (anonymous namespace)::appstore_button(PocketOSAppContext&, pocketos_store::Layout const&,
+                    49% called from (anonymous namespace)::appstore_catalog(PocketOSAppContext&, pocketos_store::Layout const&
+    2.9%     0.09  _svfprintf_r
+    1.9%     0.06  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    1.2%     0.04  __ssprint_r
+                    64% called from _svfprintf_r
+    1.0%     0.03  memmove
+                   100% called from __ssprint_r
+    0.7%     0.02  pocketos::registry_hash(char const*)
+                    27% called from pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clon
+                    22% called from pocketos::FixedRegistry<96u>::set(char const*, PocketOSValue const&, unsigned long) [clone
+    0.7%     0.02  pocketos::Graphics::damage(int, int, int, int) [clone .part.0]
+                    93% called from pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char c
+    0.6%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+    0.6%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+                    39% called from pocketos::publish_core_bridge(PocketOS&)
+  -- by source line
+    7.3%     0.22  src/core/graphics.cpp:18
+    5.5%     0.16  src/core/graphics.cpp:140
+    4.7%     0.14  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    4.6%     0.14  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    4.6%     0.14  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    4.5%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    4.3%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    4.3%     0.13  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    3.7%     0.11  src/core/graphics.cpp:38
+    3.7%     0.11  src/core/graphics.cpp:1391
+    3.6%     0.11  src/core/graphics.cpp:1582
+    3.4%     0.10  src/core/graphics.cpp:114
+
+== FENIX open: 17.83 M per frame, 30545 samples
+   55.2%     9.85  fenix::(anonymous namespace)::draw_polygon(fenix::config_t const&, fenix::surface_t, fenix::triangle_point_t c
+                   100% called from fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_m
+   18.7%     3.33  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                    96% called from pocketos::Silk::render(PocketOS&)
+    7.2%     1.29  fenix::(anonymous namespace)::prepare_surface(fenix::surface_t&, fenix::texture_t const*, float*, unsigned int
+                   100% called from fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_m
+    5.3%     0.95  pocketos_fenix::Island::paint_sky(unsigned short*, int, int, float, float)
+                   100% called from pocketos_fenix::Island::render(unsigned short*, int, int, unsigned int)
+    2.7%     0.48  fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, fenix::camera_t const&, 
+    2.4%     0.43  fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_model_t const&, fenix
+    1.9%     0.33  fenix::(anonymous namespace)::clip_near(fenix::triangle_face_t const&, float, fenix::triangle_point_t (&) [4])
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    1.0%     0.18  fenix::(anonymous namespace)::project(fenix::vertex_3d_t&, fenix::camera_t const&, fenix::surface_t const&)
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    1.0%     0.17  fenix::(anonymous namespace)::transform(fenix::vertex_3d_t, fenix::transformation_t const&, fenix::(anonymous 
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.7%     0.13  fenix::(anonymous namespace)::to_view(fenix::vertex_3d_t, fenix::camera_t const&, fenix::(anonymous namespace)
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.7%     0.13  memcpy
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.5%     0.09  __ieee754_rem_pio2f
+  -- by source line
+    7.9%     1.40  src/graphics/fenix/fenix3d.cpp:182
+    6.6%     1.17  src/graphics/fenix/fenix3d.cpp:180
+    4.7%     0.85  src/graphics/fenix/fenix3d.cpp:77
+    4.5%     0.81  src/graphics/fenix/fenix3d.cpp:92
+    4.4%     0.78  src/graphics/fenix/fenix3d.cpp:157
+    3.8%     0.67  src/graphics/fenix/fenix3d.cpp:119
+    3.2%     0.57  src/graphics/fenix/fenix3d.cpp:181
+    3.0%     0.53  src/core/graphics.cpp:67
+    2.7%     0.48  src/graphics/fenix/fenix3d.cpp:234
+    2.6%     0.46  src/pocketos/color.h:9
+    2.6%     0.46  src/graphics/fenix/fenix3d.cpp:233
+    2.6%     0.46  src/graphics/fenix/fenix3d.cpp:100
+
+== FENIX: 14.40 M per frame, 67210 samples
+   68.3%     9.84  fenix::(anonymous namespace)::draw_polygon(fenix::config_t const&, fenix::surface_t, fenix::triangle_point_t c
+                   100% called from fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_m
+    9.0%     1.29  fenix::(anonymous namespace)::prepare_surface(fenix::surface_t&, fenix::texture_t const*, float*, unsigned int
+                   100% called from fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_m
+    6.5%     0.94  pocketos_fenix::Island::paint_sky(unsigned short*, int, int, float, float)
+                   100% called from pocketos_fenix::Island::render(unsigned short*, int, int, unsigned int)
+    3.3%     0.47  fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, fenix::camera_t const&, 
+    3.0%     0.43  fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_model_t const&, fenix
+    2.3%     0.32  fenix::(anonymous namespace)::clip_near(fenix::triangle_face_t const&, float, fenix::triangle_point_t (&) [4])
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    1.4%     0.20  fenix::(anonymous namespace)::project(fenix::vertex_3d_t&, fenix::camera_t const&, fenix::surface_t const&)
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    1.2%     0.18  fenix::(anonymous namespace)::transform(fenix::vertex_3d_t, fenix::transformation_t const&, fenix::(anonymous 
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.9%     0.13  fenix::(anonymous namespace)::to_view(fenix::vertex_3d_t, fenix::camera_t const&, fenix::(anonymous namespace)
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.7%     0.11  memcpy
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.6%     0.08  _svfprintf_r
+    0.4%     0.06  pocketos_fenix::Island::build_sea()
+  -- by source line
+    9.6%     1.38  src/graphics/fenix/fenix3d.cpp:182
+    8.3%     1.19  src/graphics/fenix/fenix3d.cpp:180
+    5.8%     0.84  src/graphics/fenix/fenix3d.cpp:77
+    5.5%     0.80  src/graphics/fenix/fenix3d.cpp:92
+    5.4%     0.77  src/graphics/fenix/fenix3d.cpp:157
+    4.7%     0.67  src/graphics/fenix/fenix3d.cpp:119
+    4.3%     0.62  src/graphics/fenix/fenix3d.cpp:181
+    3.3%     0.48  src/graphics/fenix/fenix3d.cpp:234
+    3.3%     0.47  src/graphics/fenix/fenix3d.cpp:100
+    3.1%     0.45  src/graphics/fenix/fenix3d.cpp:233
+    2.6%     0.37  src/graphics/rgb565_span.h:19
+    2.5%     0.36  src/graphics/fenix/fenix3d.cpp:96
+
+== FENIX to cube: 13.24 M per frame, 6146 samples
+   74.0%     9.80  fenix::(anonymous namespace)::draw_polygon(fenix::config_t const&, fenix::surface_t, fenix::triangle_point_t c
+                    67% called from fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_m
+                    33% called from fenix::fenix3d_render_model(fenix::config_t const&, fenix::surface_t, fenix::model_t const
+    6.4%     0.85  fenix::(anonymous namespace)::prepare_surface(fenix::surface_t&, fenix::texture_t const*, float*, unsigned int
+                   100% called from fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_m
+    4.7%     0.62  pocketos_fenix::Island::paint_sky(unsigned short*, int, int, float, float)
+                   100% called from pocketos_fenix::Island::render(unsigned short*, int, int, unsigned int)
+    2.5%     0.33  fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, fenix::camera_t const&, 
+    2.3%     0.31  pocketos_graphics::RGB565Display::fill_span(int, int, int, unsigned long)
+                   100% called from pocketos_graphics::native::Rasta::clear(unsigned long)
+    2.3%     0.31  fenix::fenix3d_render_prepared(fenix::config_t const&, fenix::surface_t, fenix::prepared_model_t const&, fenix
+    1.7%     0.23  fenix::(anonymous namespace)::clip_near(fenix::triangle_face_t const&, float, fenix::triangle_point_t (&) [4])
+                    99% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.9%     0.12  fenix::(anonymous namespace)::transform(fenix::vertex_3d_t, fenix::transformation_t const&, fenix::(anonymous 
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.9%     0.11  fenix::(anonymous namespace)::project(fenix::vertex_3d_t&, fenix::camera_t const&, fenix::surface_t const&)
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.7%     0.10  fenix::(anonymous namespace)::to_view(fenix::vertex_3d_t, fenix::camera_t const&, fenix::(anonymous namespace)
+                   100% called from fenix::fenix3d_prepare_model(fenix::config_t const&, int, int, fenix::model_t const&, feni
+    0.5%     0.06  _svfprintf_r
+    0.4%     0.05  memcpy
+  -- by source line
+    7.5%     1.00  src/graphics/fenix/fenix3d.cpp:77
+    7.2%     0.95  src/graphics/fenix/fenix3d.cpp:119
+    7.1%     0.93  src/graphics/fenix/fenix3d.cpp:182
+    6.5%     0.87  src/graphics/fenix/fenix3d.cpp:149
+    6.1%     0.81  src/graphics/fenix/fenix3d.cpp:180
+    4.4%     0.58  src/graphics/fenix/fenix3d.cpp:157
+    4.2%     0.56  src/graphics/fenix/fenix3d.cpp:92
+    3.0%     0.39  src/graphics/fenix/fenix3d.cpp:181
+    2.3%     0.30  src/graphics/fenix/fenix3d.cpp:80
+    2.3%     0.30  src/graphics/rgb565_span.h:19
+    2.2%     0.30  src/graphics/fenix/fenix3d.cpp:189
+    2.2%     0.30  src/graphics/fenix/fenix3d.cpp:100
+
+== FENIX cube: 10.23 M per frame, 47947 samples
+   88.2%     9.02  fenix::(anonymous namespace)::draw_polygon(fenix::config_t const&, fenix::surface_t, fenix::triangle_point_t c
+                   100% called from fenix::fenix3d_render_model(fenix::config_t const&, fenix::surface_t, fenix::model_t const
+    8.7%     0.89  pocketos_graphics::RGB565Display::fill_span(int, int, int, unsigned long)
+                   100% called from pocketos_graphics::native::Rasta::clear(unsigned long)
+    0.8%     0.08  _svfprintf_r
+    0.4%     0.04  __ssprint_r
+    0.3%     0.03  memmove
+    0.2%     0.02  pocketos::registry_hash(char const*)
+    0.2%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+    0.2%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+    0.2%     0.02  strlen
+    0.1%     0.01  pocketos_graphics::native::Rasta::clear(unsigned long)
+    0.1%     0.01  pocketos::FixedRegistry<96u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+    0.1%     0.01  PocketOSValue::string(char const*)
+  -- by source line
+   22.7%     2.32  src/graphics/fenix/fenix3d.cpp:149
+   12.8%     1.31  src/graphics/fenix/fenix3d.cpp:77
+   12.3%     1.26  src/graphics/fenix/fenix3d.cpp:119
+    8.2%     0.84  src/graphics/fenix/fenix3d.cpp:80
+    8.2%     0.84  src/graphics/fenix/fenix3d.cpp:189
+    6.2%     0.63  src/graphics/fenix/fenix3d.cpp:190
+    4.1%     0.42  src/graphics/fenix/fenix3d.cpp:192
+    4.1%     0.42  src/graphics/fenix/fenix3d.cpp:194
+    3.6%     0.37  src/graphics/rgb565_span.h:19
+    2.1%     0.22  src/graphics/fenix/fenix3d.cpp:157
+    2.1%     0.21  src/graphics/fenix/fenix3d.cpp:193
+    2.0%     0.20  src/graphics/fenix/fenix3d.cpp:191
+
+== FENIX tap: 7.50 M per frame, 3521 samples
+   76.3%     5.72  fenix::(anonymous namespace)::draw_polygon(fenix::config_t const&, fenix::surface_t, fenix::triangle_point_t c
+                   100% called from fenix::fenix3d_render_model(fenix::config_t const&, fenix::surface_t, fenix::model_t const
+   12.0%     0.90  pocketos_graphics::RGB565Display::fill_span(int, int, int, unsigned long)
+                    98% called from pocketos_graphics::native::Rasta::clear(unsigned long)
+    3.1%     0.23  pocketos_graphics::native::(anonymous namespace)::draw_circle(pocketos_graphics::native::Display&, int, int, i
+    2.2%     0.16  pocketos_graphics::RGB565Display::set_pixel(int, int, unsigned long)
+                    97% called from pocketos_graphics::native::(anonymous namespace)::draw_circle(pocketos_graphics::native::D
+    1.1%     0.08  _svfprintf_r
+    0.9%     0.06  pocketos_graphics::native::k_cover_span(pocketos_graphics::native::KehmraContext*, int, int, int, unsigned lon
+                    70% called from pocketos_graphics::native::k_scan(pocketos_graphics::native::KehmraContext*, pocketos_grap
+    0.7%     0.05  pocketos_graphics::native::k_scan(pocketos_graphics::native::KehmraContext*, pocketos_graphics::native::k_edge
+    0.5%     0.04  __ssprint_r
+    0.4%     0.03  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+    0.3%     0.02  memmove
+    0.3%     0.02  strlen
+    0.2%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+  -- by source line
+   19.6%     1.47  src/graphics/fenix/fenix3d.cpp:149
+   11.5%     0.86  src/graphics/fenix/fenix3d.cpp:77
+   10.8%     0.81  src/graphics/fenix/fenix3d.cpp:119
+    7.4%     0.55  src/graphics/fenix/fenix3d.cpp:80
+    7.2%     0.54  src/graphics/fenix/fenix3d.cpp:189
+    5.4%     0.40  src/graphics/fenix/fenix3d.cpp:190
+    4.7%     0.35  src/graphics/rgb565_span.h:19
+    3.7%     0.28  src/graphics/fenix/fenix3d.cpp:192
+    3.5%     0.26  src/graphics/fenix/fenix3d.cpp:194
+    1.8%     0.14  src/graphics/fenix/fenix3d.cpp:191
+    1.7%     0.13  src/graphics/fenix/fenix3d.cpp:157
+    1.7%     0.13  src/graphics/rgb565_span.h:20
+
+== FENIX 2D: 2.98 M per frame, 13918 samples
+   31.9%     0.95  pocketos_graphics::RGB565Display::fill_span(int, int, int, unsigned long)
+                    93% called from pocketos_graphics::native::Rasta::clear(unsigned long)
+   22.7%     0.68  pocketos_graphics::native::(anonymous namespace)::draw_circle(pocketos_graphics::native::Display&, int, int, i
+   17.9%     0.53  pocketos_graphics::RGB565Display::set_pixel(int, int, unsigned long)
+                    98% called from pocketos_graphics::native::(anonymous namespace)::draw_circle(pocketos_graphics::native::D
+    5.2%     0.15  pocketos_graphics::native::k_cover_span(pocketos_graphics::native::KehmraContext*, int, int, int, unsigned lon
+                    87% called from pocketos_graphics::native::k_scan(pocketos_graphics::native::KehmraContext*, pocketos_grap
+    5.2%     0.15  pocketos_graphics::native::k_scan(pocketos_graphics::native::KehmraContext*, pocketos_graphics::native::k_edge
+    3.0%     0.09  _svfprintf_r
+                    10% called from snprintf
+    2.0%     0.06  pocketos_graphics::native::k_span(pocketos_graphics::native::KehmraContext*, int, int, int, unsigned long) [cl
+                    56% called from pocketos_graphics::native::k_coverage_flush(pocketos_graphics::native::KehmraContext*, uns
+    1.9%     0.06  pocketos_graphics::native::k_coverage_flush(pocketos_graphics::native::KehmraContext*, unsigned long)
+                    22% called from pocketos_graphics::native::k_cover_span(pocketos_graphics::native::KehmraContext*, int, in
+    1.1%     0.03  __ssprint_r
+                    61% called from _svfprintf_r
+    0.9%     0.03  memmove
+                   100% called from __ssprint_r
+    0.9%     0.03  memset
+                    93% called from pocketos_graphics::native::k_coverage_flush(pocketos_graphics::native::KehmraContext*, uns
+    0.7%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+  -- by source line
+   12.6%     0.37  src/graphics/rgb565_span.h:19
+   11.1%     0.33  src/graphics/rasta/src/rasta.cpp:245
+    8.0%     0.24  src/graphics/rasta/src/rasta.cpp:251
+    7.2%     0.21  src/graphics/rgb565_display.h:41
+    7.1%     0.21  src/graphics/rgb565_display.h:19
+    4.4%     0.13  src/graphics/rgb565_span.h:22
+    4.2%     0.13  src/graphics/rgb565_span.h:23
+    4.1%     0.12  src/graphics/rgb565_span.h:20
+    4.1%     0.12  src/graphics/rgb565_display.h:44
+    3.9%     0.12  src/graphics/rgb565_span.h:21
+    2.2%     0.07  src/graphics/rasta/src/rasta.cpp:250
+    1.9%     0.06  src/graphics/kehmra/src/kehmra.cpp:241
+
+== TODO open: 6.18 M per frame, 10559 samples
+   40.6%     2.51  pocketos::Graphics::fade_to(unsigned short, unsigned char)
+                   100% called from pocketos::Silk::render(PocketOS&)
+   23.3%     1.44  memset
+                    97% called from pocketos::Graphics::clear(unsigned short)
+   18.4%     1.14  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+    9.0%     0.56  pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+                   100% called from (anonymous namespace)::todo_update(PocketOSAppContext&)
+    1.4%     0.08  _svfprintf_r
+    1.2%     0.07  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                   100% called from (anonymous namespace)::todo_button(PocketOSAppContext&, (anonymous namespace)::TodoBox, ch
+    0.9%     0.06  void pocketos_graphics::native::raster::cap_rows<pocketos::(anonymous namespace)::SmoothTarget>(pocketos::(ano
+                   100% called from pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+    0.9%     0.06  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    0.5%     0.03  __ssprint_r
+                    61% called from _svfprintf_r
+    0.4%     0.03  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+    0.4%     0.03  memmove
+    0.4%     0.02  pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+  -- by source line
+   11.1%     0.69  src/core/graphics.cpp:18
+    8.3%     0.51  src/core/graphics.cpp:67
+    6.8%     0.42  src/core/graphics.cpp:65
+    6.4%     0.40  src/pocketos/color.h:9
+    5.7%     0.35  src/core/graphics.cpp:38
+    4.1%     0.25  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    4.0%     0.25  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    3.9%     0.24  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    3.9%     0.24  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    3.8%     0.23  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    3.6%     0.22  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    3.0%     0.19  src/core/graphics.cpp:66
+
+== TODO: 3.11 M per frame, 14510 samples
+   46.5%     1.44  memset
+                    98% called from pocketos::Graphics::clear(unsigned short)
+   19.1%     0.59  pocketos::Graphics::text_at_height(int, int, PocketOSTextSize, int, unsigned short, char const*)
+   18.0%     0.56  pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+                   100% called from (anonymous namespace)::todo_update(PocketOSAppContext&)
+    2.6%     0.08  _svfprintf_r
+    2.3%     0.07  pocketos::Graphics::round_rect(int, int, int, int, int, unsigned short, bool) [clone .part.0]
+                   100% called from (anonymous namespace)::todo_button(PocketOSAppContext&, (anonymous namespace)::TodoBox, ch
+    1.8%     0.06  void pocketos_graphics::native::raster::cap_rows<pocketos::(anonymous namespace)::SmoothTarget>(pocketos::(ano
+                   100% called from pocketos::Graphics::ui_round_rect(int, int, int, int, int, unsigned short)
+    1.7%     0.05  (anonymous namespace)::blend_mask_region(unsigned short*, int, int, PocketOSSurface const&, int, int, int, int
+                   100% called from pocketos::Graphics::image(PocketOSImage const&, int, int, int, unsigned short)
+    1.2%     0.04  __ssprint_r
+                    67% called from _svfprintf_r
+    0.9%     0.03  memmove
+                   100% called from __ssprint_r
+    0.7%     0.02  pocketos::registry_hash(char const*)
+                    32% called from pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clon
+                    21% called from pocketos::ServiceContext::push(char const*, PocketOSValue const&)
+    0.7%     0.02  pocket_os_application_abi(PocketOS&, char const*)
+                    61% called from PocketOSAppContext::width() const
+                    29% called from PocketOSAppContext::height() const
+    0.6%     0.02  pocketos::FixedRegistry<384u>::set(char const*, PocketOSValue const&, unsigned long) [clone .isra.0]
+                    36% called from pocketos::publish_core_bridge(PocketOS&)
+  -- by source line
+   12.4%     0.39  src/core/graphics.cpp:18
+    8.1%     0.25  src/newlib/newlib/libc/machine/riscv/memset.S:48
+    8.1%     0.25  src/newlib/newlib/libc/machine/riscv/memset.S:51
+    7.7%     0.24  src/newlib/newlib/libc/machine/riscv/memset.S:54
+    7.7%     0.24  src/newlib/newlib/libc/machine/riscv/memset.S:50
+    7.5%     0.23  src/newlib/newlib/libc/machine/riscv/memset.S:49
+    7.4%     0.23  src/newlib/newlib/libc/machine/riscv/memset.S:53
+    6.4%     0.20  src/core/graphics.cpp:38
+    3.8%     0.12  src/core/graphics.cpp:1391
+    3.8%     0.12  src/core/graphics.cpp:1384
+    2.2%     0.07  src/pocketos/color.h:9
+    2.2%     0.07  src/core/graphics.cpp:1388
