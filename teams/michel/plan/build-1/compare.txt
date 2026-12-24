@@ -1,0 +1,80 @@
+scenario                    base       new   change  frames
+boot                       3.39      3.39    +0.0%  same
+LAUNCHER open              4.65      4.65    +0.0%  same
+LAUNCHER                   0.72      0.72    +0.0%  same
+LAUNCHER swipe             4.42      4.42    +0.0%  same
+LAUNCHER swipe back        3.90      3.90    +0.0%  same
+SILK toast                 1.92      1.92    +0.0%  same
+HARDWARE open             11.26     11.26    +0.0%  same
+HARDWARE                   2.09      2.09    +0.1%  same
+CORE open                  2.29      2.29    +0.0%  same
+CORE                       1.76      1.76    +0.0%  same
+VIDEO open                 2.55      2.55    +0.0%  same
+VIDEO                      0.93      0.93    +0.0%  same
+INPUT open                 2.00      2.00    +0.0%  same
+INPUT                      1.55      1.55    +0.0%  same
+AUDIO open                 1.96      1.96    +0.0%  same
+AUDIO                      1.54      1.54    +0.0%  same
+STORAGE open               2.05      2.05    +0.0%  same
+STORAGE                    1.58      1.58    +0.0%  same
+ALARM open                 2.35      2.35    +0.0%  same
+ALARM                      1.64      1.64    +0.0%  same
+TIME open                  7.85      7.85    +0.0%  same
+TIME                       7.44      7.44    +0.0%  same
+LEVEL open                 1.82      1.82    +0.0%  same
+LEVEL                      1.33      1.33    +0.0%  same
+GYROACCEL open             2.00      2.00    +0.0%  same
+GYROACCEL                  1.48      1.48    +0.0%  same
+ORIENTATION open           1.73      1.73    +0.0%  same
+ORIENTATION                1.28      1.28    +0.0%  same
+POWER open                 1.99      1.99    +0.0%  same
+POWER                      1.50      1.50    +0.0%  same
+AIR open                   1.87      1.87    +0.0%  same
+AIR                        1.43      1.43    +0.0%  same
+PERF open                 11.24     11.29    +0.5%  same
+PERF                       5.91      5.91    +0.0%  same
+REGISTRY open              4.46      4.46    +0.0%  same
+REGISTRY                   3.88      3.88    +0.0%  same
+LOG open                   3.15      3.15    +0.0%  same
+LOG                        2.72      2.72    +0.0%  same
+APPMGR open                4.01      4.01    +0.0%  same
+APPMGR                     3.53      3.53    +0.0%  same
+THEME open                 1.69      1.69    +0.0%  same
+THEME                      1.24      1.24    +0.0%  same
+ANIMATION open             1.92      1.93    +0.0%  same
+ANIMATION                  1.49      1.49    +0.0%  same
+FOUNTAIN open              2.09      2.09    +0.0%  same
+FOUNTAIN                   1.66      1.66    +0.0%  same
+CONSOLE open               2.13      2.13    +0.0%  same
+CONSOLE                    1.65      1.65    +0.0%  same
+HELLO open                 1.78      1.78    +0.0%  same
+HELLO                      1.34      1.34    +0.0%  same
+RAM open                   1.72      1.72    +0.0%  same
+RAM                        1.28      1.28    +0.0%  same
+FULLSCREEN open            2.02      2.02    +0.0%  same
+FULLSCREEN                 1.58      1.58    +0.0%  same
+DOMOTICA open              1.91      1.91    +0.0%  same
+DOMOTICA                   1.42      1.42    +0.0%  same
+APPSTORE open              4.75      4.75    +0.0%  same
+APPSTORE                   2.89      2.89    +0.0%  same
+FLAPPY open                1.89      1.89    +0.0%  same
+FLAPPY                     1.49      1.49    +0.0%  same
+FENIX open                14.68     14.68    +0.0%  same
+FENIX                     14.14     14.14    +0.0%  same
+FENIX to cube             13.03     13.03    +0.0%  same
+FENIX cube                10.03     10.03    +0.0%  same
+FENIX tap                  7.33      7.33    +0.0%  same
+FENIX 2D                   2.87      2.87    +0.0%  same
+TODO open                  3.89      3.89    +0.0%  same
+TODO                       2.96      2.96    +0.0%  same
+EVENTTX open               1.94      1.94    +0.0%  same
+EVENTTX                    1.35      1.35    +0.0%  same
+EVENTRX open               1.91      1.91    +0.0%  same
+EVENTRX                    1.37      1.37    +0.0%  same
+SYSTEM open                3.21      3.21    +0.0%  same
+SYSTEM                     2.28      2.28    +0.0%  same
+PULSE open                 8.05      7.69    -4.5%  same
+PULSE                      9.13      1.91   -79.0%  same
+PULSE page                 9.00      1.79   -80.1%  same
+PULSE close                8.12      5.59   -31.1%  same
+BUTTON hold                1.34      1.35    +0.1%  differs
