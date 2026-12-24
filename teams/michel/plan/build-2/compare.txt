@@ -1,0 +1,81 @@
+scenario                    base       new   change  frames
+boot                       3.39      3.48    +2.6%  differs
+LAUNCHER open              4.65      9.26   +99.2%  differs
+LAUNCHER                   0.72      0.72    -0.0%  same
+LAUNCHER swipe             4.42      4.43    +0.3%  same
+LAUNCHER swipe back        3.90      3.91    +0.2%  same
+SILK toast                 1.92      1.92    +0.2%  same
+HARDWARE open             11.26      9.24   -17.9%  same
+HARDWARE                   2.09      2.09    +0.0%  same
+CORE open                  2.29      2.29    +0.1%  same
+CORE                       1.76      1.76    +0.1%  same
+VIDEO open                 2.55      2.55    -0.0%  same
+VIDEO                      0.93      0.93    +0.2%  same
+INPUT open                 2.00      1.99    -0.7%  same
+INPUT                      1.55      1.55    +0.0%  same
+AUDIO open                 1.96      1.96    +0.1%  same
+AUDIO                      1.54      1.54    -0.0%  same
+STORAGE open               2.05      2.06    +0.5%  same
+STORAGE                    1.58      1.58    +0.0%  same
+ALARM open                 2.35      2.36    +0.4%  same
+ALARM                      1.64      1.65    +0.6%  same
+TIME open                  7.85      7.86    +0.0%  same
+TIME                       7.44      7.44    -0.0%  same
+LEVEL open                 1.82      1.79    -1.7%  same
+LEVEL                      1.33      1.33    +0.1%  same
+GYROACCEL open             2.00      2.01    +0.6%  same
+GYROACCEL                  1.48      1.48    +0.1%  same
+ORIENTATION open           1.73      1.73    -0.1%  same
+ORIENTATION                1.28      1.28    -0.0%  same
+POWER open                 1.99      1.99    -0.1%  same
+POWER                      1.50      1.50    +0.2%  same
+AIR open                   1.87      1.87    +0.0%  same
+AIR                        1.43      1.43    -0.1%  same
+PERF open                 11.29     11.22    -0.7%  same
+PERF                       5.91      5.91    -0.1%  same
+REGISTRY open              4.46      4.46    +0.1%  same
+REGISTRY                   3.88      3.88    +0.1%  same
+LOG open                   3.15      3.18    +0.8%  same
+LOG                        2.72      2.73    +0.4%  same
+APPMGR open                4.01      4.03    +0.4%  same
+APPMGR                     3.53      3.53    +0.1%  same
+THEME open                 1.69      1.69    +0.1%  same
+THEME                      1.24      1.24    -0.0%  same
+ANIMATION open             1.93      1.92    -0.3%  same
+ANIMATION                  1.49      1.49    -0.0%  same
+FOUNTAIN open              2.09      2.09    +0.1%  same
+FOUNTAIN                   1.66      1.66    -0.1%  same
+CONSOLE open               2.13      2.14    +0.4%  same
+CONSOLE                    1.65      1.65    -0.3%  same
+HELLO open                 1.78      1.77    -0.7%  same
+HELLO                      1.34      1.34    +0.1%  same
+RAM open                   1.72      1.73    +0.8%  same
+RAM                        1.28      1.28    -0.2%  same
+FULLSCREEN open            2.02      2.01    -0.6%  same
+FULLSCREEN                 1.58      1.58    -0.1%  same
+DOMOTICA open              1.91      1.90    -0.8%  same
+DOMOTICA                   1.42      1.42    +0.1%  same
+APPSTORE open              4.75      4.77    +0.4%  same
+APPSTORE                   2.89      2.90    +0.1%  same
+FLAPPY open                1.89      1.88    -0.9%  differs
+FLAPPY                     1.49      1.50    +0.5%  differs
+FENIX open                14.68     14.68    -0.0%  same
+FENIX                     14.14     14.14    +0.0%  same
+FENIX to cube             13.03     12.98    -0.3%  same
+FENIX cube                10.03     10.03    -0.0%  same
+FENIX tap                  7.33      7.37    +0.5%  same
+FENIX 2D                   2.87      2.87    -0.0%  same
+TODO open                  3.89      3.90    +0.1%  same
+TODO                       2.96      2.96    -0.0%  same
+EVENTTX open               1.94      1.92    -0.9%  same
+EVENTTX                    1.35      1.35    +0.1%  same
+EVENTRX open               1.91      1.90    -0.7%  same
+EVENTRX                    1.37      1.37    +0.2%  same
+SYSTEM open                3.21      3.21    -0.0%  same
+SYSTEM                     2.28      2.28    +0.0%  same
+PULSE open                 7.69      7.69    -0.0%  same
+PULSE                      1.91      1.91    +0.1%  same
+PULSE page                 1.79      1.79    -0.0%  same
+PULSE close                5.59      5.59    +0.0%  same
+BUTTON hold                1.35      1.33    -0.8%  same
+More than 0.5% above the base: boot, LAUNCHER open, STORAGE open, ALARM, GYROACCEL open, LOG open, RAM open, FLAPPY, FENIX tap
