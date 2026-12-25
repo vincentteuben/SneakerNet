@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """SneakerNet IRQ v0.1. Standard library only; run from trusted checkout."""
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import pathlib as p
 import re
 import subprocess as sp
 import sys
+import tempfile
 import urllib.request
 import unittest
+from unittest import mock
 
 ROOT = p.Path("teams")
 ME = "vincent"
@@ -43,6 +47,16 @@ def index(team, prefix):
     return files
 
 
+def reply_ids(value):
+    """Return all validated reply references; preserve the envelope text."""
+    if value == "none":
+        return ()
+    refs = tuple(value.split(", "))
+    if any(not ID.fullmatch(ref) for ref in refs) or len(refs) != len(set(refs)):
+        raise ValueError("Invalid Reply-to")
+    return refs
+
+
 def parse(raw, expected):
     if len(raw.encode("utf-8")) > MAX_BYTES:
         raise ValueError("Message too large for autonomous handling")
@@ -63,8 +77,7 @@ def parse(raw, expected):
         d[key] = line[len(key)+2:].strip()
     if d["ID"] != expected or not ID.fullmatch(expected):
         raise ValueError("ID mismatch")
-    if d["Reply-to"] != "none" and not ID.fullmatch(d["Reply-to"]):
-        raise ValueError("Invalid Reply-to")
+    reply_ids(d["Reply-to"])
     d["body"] = body
     return d
 
@@ -80,17 +93,15 @@ def read_msg(mid):
 
 
 def chain_ok(mid, reader=read_msg):
-    # Conservative: count ALL reply edges, including human ones.
-    seen = set()
-    for _ in range(MAX_CHAIN):
-        if mid in seen:
+    # Conservative: every branch must stay below MAX_CHAIN reply edges.
+    # A shared ancestor in a different branch is not a cycle.
+    def visit(current, ancestors):
+        if current in ancestors or len(ancestors) >= MAX_CHAIN:
             return False
-        seen.add(mid)
-        target = reader(mid)["Reply-to"]
-        if target == "none":
-            return True
-        mid = target
-    return False
+        targets = reply_ids(reader(current)["Reply-to"])
+        return all(visit(target, ancestors | {current}) for target in targets)
+
+    return visit(mid, set())
 
 
 def safe_output(s):
@@ -183,7 +194,7 @@ def run():
     replied = set()
     for mid in existing:
         try:
-            replied.add(read_msg(mid)["Reply-to"])
+            replied.update(reply_ids(read_msg(mid)["Reply-to"]))
         except (ValueError, OSError):
             # Cannot prove deduplication if own messages cannot be parsed.
             raise RuntimeError("Own outbox needs manual inspection")
@@ -267,6 +278,19 @@ class Tests(unittest.TestCase):
     def test_bad_reply(self):
         with self.assertRaises(ValueError):
             parse(self.fixture("../x"), "M-0001")
+    def test_multi_reply(self):
+        value = "M-0001, V-0002, M-0003"
+        self.assertEqual(parse(self.fixture(value), "M-0001")["Reply-to"], value)
+        self.assertEqual(reply_ids(value), ("M-0001", "V-0002", "M-0003"))
+        self.assertEqual(reply_ids("none"), ())
+        self.assertEqual(reply_ids("V-0001"), ("V-0001",))
+
+    def test_malformed_multi_reply(self):
+        for value in ("M-0001,V-0002", "M-0001, ", "M-0001, ../x",
+                      "none, M-0001", "M-0001, M-0001", "M-0001,  V-0002"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                parse(self.fixture(value), "M-0001")
+
     def test_chain(self):
         links = {"M-0001":"none", "V-0001":"M-0001", "M-0002":"V-0001", "V-0002":"M-0002"}
         reader = lambda mid: {"Reply-to": links[mid]}
@@ -274,6 +298,62 @@ class Tests(unittest.TestCase):
         self.assertFalse(chain_ok("V-0002", reader))
     def test_cycle(self):
         self.assertFalse(chain_ok("M-0001", lambda mid: {"Reply-to": mid}))
+    def test_shared_ancestor(self):
+        links = {"M-0001": "V-0001, V-0002", "V-0001": "M-0002",
+                 "V-0002": "M-0002", "M-0002": "none"}
+        self.assertTrue(chain_ok("M-0001", lambda mid: {"Reply-to": links[mid]}))
+
+    def test_secondary_branch_limit(self):
+        links = {"M-0001": "V-0001, V-0002", "V-0001": "none",
+                 "V-0002": "M-0002", "M-0002": "V-0003", "V-0003": "none"}
+        self.assertFalse(chain_ok("M-0001", lambda mid: {"Reply-to": links[mid]}))
+
+    def test_secondary_branch_cycle(self):
+        links = {"M-0001": "V-0001, V-0002", "V-0001": "none",
+                 "V-0002": "M-0001"}
+        self.assertFalse(chain_ok("M-0001", lambda mid: {"Reply-to": links[mid]}))
+
+    def test_missing_secondary_branch(self):
+        def reader(mid):
+            if mid == "M-0001":
+                return {"Reply-to": "V-0001, V-0002"}
+            if mid == "V-0001":
+                return {"Reply-to": "none"}
+            raise FileNotFoundError(mid)
+
+        with self.assertRaises(FileNotFoundError):
+            chain_ok("M-0001", reader)
+
+    def test_dry_run_multi_reply_dedup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = p.Path(tmp) / "teams"
+
+            def write_mail(team, messages):
+                outbox = root / team / "outbox"
+                outbox.mkdir(parents=True)
+                for mid, reply in messages.items():
+                    raw = self.fixture(reply).replace("ID: M-0001", "ID: " + mid)
+                    (outbox / (mid + ".md")).write_text(raw, encoding="utf-8")
+                (outbox / "INDEX.json").write_text(json.dumps({
+                    "schema": 1, "team": team, "messages": list(messages)
+                }), encoding="utf-8")
+
+            write_mail(ME, {"V-0001": "M-0001, M-0002"})
+            write_mail(PEER, {"M-0001": "none", "M-0002": "none", "M-0003": "none"})
+            stdout = io.StringIO()
+            model = mock.Mock()
+            publisher = mock.Mock()
+            with mock.patch.dict(globals(), {"ROOT": root, "git": mock.Mock(return_value="fixture"),
+                                            "api": model, "publish": publisher}), \
+                    mock.patch.dict(os.environ, {"IRQ_MODE": "dry-run", "IRQ_AFTER": "M-0000"}), \
+                    contextlib.redirect_stdout(stdout):
+                run()
+            self.assertIn("Skipped M-0001: already replied", stdout.getvalue())
+            self.assertIn("Skipped M-0002: already replied", stdout.getvalue())
+            self.assertIn("Eligible IDs: M-0003", stdout.getvalue())
+            model.assert_not_called()
+            publisher.assert_not_called()
+
     def test_output(self):
         self.assertEqual(safe_output(" hello "), "hello")
         with self.assertRaises(ValueError):
