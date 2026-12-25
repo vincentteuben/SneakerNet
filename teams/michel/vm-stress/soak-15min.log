@@ -1,0 +1,16 @@
+SOAK t=  60s updates 11605760 host calls 638316800 (10.64 M/s) p50 3309 p99 6102 p99.9 19550 max 3552710 ns heap +0 bad 0
+SOAK t= 120s updates 23704832 host calls 1303765760 (11.09 M/s) p50 3109 p99 5650 p99.9 18725 max 1707395 ns heap +4112 bad 0
+SOAK t= 180s updates 35738368 host calls 1965610240 (11.03 M/s) p50 3116 p99 5378 p99.9 19019 max 1689950 ns heap +4112 bad 0
+SOAK t= 240s updates 47786240 host calls 2628243200 (11.04 M/s) p50 3111 p99 5274 p99.9 18728 max 2645143 ns heap +4112 bad 0
+SOAK t= 300s updates 59285504 host calls 3260702720 (10.54 M/s) p50 3320 p99 5789 p99.9 19551 max 1707545 ns heap +4112 bad 0
+SOAK t= 360s updates 70937856 host calls 3901582080 (10.68 M/s) p50 3243 p99 6285 p99.9 19497 max 2070773 ns heap +4112 bad 0
+SOAK t= 420s updates 82705664 host calls 4548811520 (10.79 M/s) p50 3182 p99 5671 p99.9 19548 max 2910416 ns heap +4112 bad 0
+SOAK t= 480s updates 94352896 host calls 5189409280 (10.68 M/s) p50 3236 p99 5820 p99.9 19857 max 1287466 ns heap +4112 bad 0
+SOAK t= 540s updates 105889024 host calls 5823896320 (10.57 M/s) p50 3302 p99 6026 p99.9 19699 max 1237633 ns heap +4112 bad 0
+SOAK t= 600s updates 116783360 host calls 6423084800 (9.99 M/s) p50 3370 p99 8339 p99.9 24265 max 4247398 ns heap +4112 bad 0
+SOAK t= 660s updates 127933440 host calls 7036339200 (10.22 M/s) p50 3400 p99 6170 p99.9 19908 max 1781443 ns heap +4112 bad 0
+SOAK t= 720s updates 139260928 host calls 7659351040 (10.38 M/s) p50 3368 p99 5864 p99.9 19603 max 2283336 ns heap +4112 bad 0
+SOAK t= 780s updates 150389248 host calls 8271408640 (10.20 M/s) p50 3400 p99 6001 p99.9 20375 max 1405944 ns heap +4112 bad 0
+SOAK t= 840s updates 161384960 host calls 8876172800 (10.08 M/s) p50 3436 p99 6365 p99.9 20488 max 1420685 ns heap +4112 bad 0
+SOAK t= 900s updates 172444160 host calls 9484428800 (10.14 M/s) p50 3395 p99 6379 p99.9 21688 max 2109032 ns heap +4112 bad 0
+SOAK DONE updates 172444160 switches 3448 reloads 3448 bad 0 live files 0

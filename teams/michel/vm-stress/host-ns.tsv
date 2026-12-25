@@ -1,0 +1,34 @@
+I	unit	ns
+I	sizeof PocketOSVm	1456
+I	sizeof PocketOSVmInstance	1616
+I	sizeof PocketOS::State	116840
+B	empty update (HALT)	1	13.1	0	0
+B	load+validate 768 byte package	1	835.9	0	0
+B	U32_CONST	107	4.8	0.0	0.0
+B	ADD_U32	107	5.2	0.0	0.0
+B	JUMP	249	5.1	0.0	0.0
+B	SYS_GET millis	187	9.5	2.3	1.6
+B	REG_GET AUDIO/volume	46	142.5	130.0	110.2
+B	REG_SET AUDIO/volume	44	196.8	165.0	146.8
+B	PIXEL	107	12.1	5.6	4.8
+B	RECT 32x32 filled	53	138.5	141.6	139.6
+B	TEXT 5 chars	40	1087.0	1105.8	1118.6
+B	CALL Timer.micros	57	35.0	16.3	1.7
+B	CALL Random.get	57	35.4	17.0	0.0
+B	CALL Power.battery	57	34.5	15.5	0.5
+B	CALL System.version	57	35.6	18.7	0.0
+B	CALL Display.set_pixel	56	40.8	24.4	5.5
+B	CALL Display.fill_rect 32x32	54	174.0	160.7	138.6
+B	CALL Filesystem.get_size	57	88.8	60.9	0.0
+B	CALL denied by policy	57	13.7	0	0
+B	REG_GET default policy, VIDEO/width (1/53)	32	101.9	0	0
+B	REG_GET default policy, SYSINFO/heap_free_bytes (49/53)	27	280.7	0	0
+B	REG_GET trivial policy, VIDEO/width (1/53)	32	95.9	0	0
+B	REG_GET trivial policy, SYSINFO/heap_free_bytes (49/53)	27	203.4	0	0
+W	CLEAR	256 budget	13087473	budget
+W	RECT full screen	256 budget	12120756	budget
+W	CIRCLE r=4096 filled	256 budget	15188352	budget
+W	LINE long	256 budget	3908808	budget
+W	TEXT 255 chars large	256 budget	5429796	budget
+L	realistic update, n=2000000, ok=1	p50 1636	p99 2170	p99.9 11845	max 287060
+DONE

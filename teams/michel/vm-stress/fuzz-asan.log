@@ -1,0 +1,7 @@
+FUZZ programs 337290 (random bytes 84093) accepted 148457 run 148457 | halted 85670 budget 24545 hostfail 14200 invalidvalue 24042 | provider calls 77227 | check failures 0
+FUZZ programs 326573 (random bytes 82121) accepted 143258 run 143258 | halted 82550 budget 23889 hostfail 13636 invalidvalue 23183 | provider calls 76194 | check failures 0
+FUZZ programs 333931 (random bytes 83621) accepted 147181 run 147181 | halted 84634 budget 24211 hostfail 14218 invalidvalue 24118 | provider calls 78968 | check failures 0
+FUZZ programs 323068 (random bytes 81008) accepted 141818 run 141818 | halted 81760 budget 23385 hostfail 13641 invalidvalue 23032 | provider calls 72450 | check failures 0
+FUZZ programs 389328 (random bytes 96931) accepted 171512 run 171512 | halted 98656 budget 28415 hostfail 16437 invalidvalue 28004 | provider calls 91034 | check failures 0
+FUZZ programs 389351 (random bytes 97634) accepted 171020 run 171020 | halted 98727 budget 28359 hostfail 16388 invalidvalue 27546 | provider calls 88574 | check failures 0
+DIFFERENTIAL programs 3963400 (update also run 1369101) check failures 0
