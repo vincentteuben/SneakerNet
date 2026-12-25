@@ -1,0 +1,5 @@
+card-empty       first read=6  message="INBOX / Q"  file on card=NO (0 bytes)
+card-restart     first read=6  message="INBOX / Q"  file on card=NO (0 bytes)
+nocard           first read=6  message="INBOX / Q"  file on card=NO (0 bytes)
+control-empty    first read=1  message="INBOX / Q"  file on card=YES (4812 bytes)
+control-restart  first read=0  message="INBOX / Q"  file on card=YES (4812 bytes)
